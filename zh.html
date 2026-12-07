@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avone Shopify 主题文档与配置指南 (v6.0) | AdornThemes</title>
+<link rel="stylesheet" href="https://www.adornthemes.com/documentation/avone/css/documenter_style.css?v=20261128b" media="all">
+<style>
+#documenter_sidebar {
+  position: fixed;
+}
+.lang-switcher {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1002;
+}
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #333;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #d0d5dd;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: background 0.15s, border-color 0.15s;
+}
+.lang-toggle-btn:hover {
+  background: #f3f4f6;
+  border-color: #98a2b3;
+}
+.lang-toggle-btn .lang-opt.active {
+  color: #0f62fe;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.lang-toggle-btn .lang-sep {
+  color: #98a2b3;
+}
+@media (max-width: 979px) {
+  .lang-switcher {
+    top: 10px;
+    left: 10px;
+  }
+}
+</style>
+<script src="https://www.adornthemes.com/documentation/avone/js/jquery.min.js"></script>
+<script src="https://www.adornthemes.com/documentation/avone/js/lazysizes.js" async=""></script>
+</head>
+<body class="has-mobile-menu">
+<div id="documenter_sidebar">
+<div aria-label="Language switch" class="lang-switcher" id="lang-switcher" role="group">
+<button class="lang-toggle-btn" id="lang-toggle-btn" title="Switch between Chinese and English / 切换中英文" type="button">
+<span class="lang-opt" data-lang="zh">中文</span>
+<span class="lang-sep">/</span>
+<span class="lang-opt" data-lang="en">EN</span>
+</button>
+</div>
+
+<div class="logo"><a href="https://www.adornthemes.com/" rel="noopener" target="_blank" title="AdornThemes - Premium Shopify Themes"><img alt="AdornThemes logo" fetchpriority="high" height="55" src="https://www.adornthemes.com/documentation/avone/images/adorn-logo-dark.webp" width="200"/></a></div>
+<button aria-controls="documenter_nav" aria-expanded="false" aria-label="Open documentation menu" class="mobile-menu-btn" type="button"><span></span><span></span><span></span></button>
+<nav class="docs-sidebar" id="documenter_nav" role="navigation">
+<ul class="nav">
+<li class=""><a class="current" href="#documenter_cover">欢迎使用</a></li>
+<li><a href="#theme_installation">主题安装</a>
+<ul class="nav">
+<li><a href="#install_theme">- 安装主题</a></li>
+<li><a href="#install_app">- 推荐应用</a></li>
+</ul>
+</li>
+<li><a href="https://www.adornthemes.com/knowledge-base/avone-theme-update/" rel="noopener" target="_blank">更新日志（发布说明）</a></li>
+<li><a href="#store_configration">基础配置</a>
+<ul class="nav">
+<li><a href="#registration">- 启用客户账户</a></li>
+<li><a href="#shippingrate">- 运费设置</a></li>
+<li><a href="#currency_setting">- 货币设置</a></li>
+</ul>
+</li>
+<li><a href="#navigation">导航设置</a>
+<ul class="nav">
+<li><a href="#create_menu">- 创建新菜单</a></li>
+<li><a href="#single_link">- 单个链接</a></li>
+<li><a href="#dropdown_menu">- 下拉菜单</a></li>
+<li><a href="#megamenu_simple">- 简洁大型下拉菜单</a></li>
+<li><a href="#megamenu_products">- 商品大型下拉菜单</a></li>
+<li><a href="#megamenu_columnimage">- 顶部图片分栏大型下拉菜单</a></li>
+<li><a href="#megamenu_links">- 图文链接大型下拉菜单</a></li>
+<li><a href="#megamenu_advaced">- 高级大型下拉菜单</a></li>
+<li><a href="#megamenu_collections">- 系列大型下拉菜单</a></li>
+<li><a href="#megamenu_labels">- 菜单标签</a></li>
+</ul>
+</li>
+<li><a href="#header">页眉（Header）</a></li>
+<li><a href="#footer">页脚（Footer）</a></li>
+<li><a href="#cart">抽屉式购物车（Cart drawer）</a></li>
+<li><a href="#theme_sections">区块 + 子块（Sections + Blocks）</a> </li>
+<li><a href="#theme_settings">主题设置</a>
+<ul class="nav">
+<li><a href="#layout">- 布局（Layout）</a></li>
+<li><a href="#general">- 常规（General）</a></li>
+<li><a href="#typography">- 排版与颜色</a></li>
+<li><a href="#buttons">- 按钮</a></li>
+<li><a href="#navigation_style">- 导航样式</a></li>
+<li><a href="#search">- 搜索</a></li>
+<li><a href="#products_grid">- 商品网格</a></li>
+<li><a href="#product_swatch">- 商品色板</a></li>
+<li><a href="#sizechart">- 尺码表</a></li>
+<li><a href="#Currency">- 货币与语言</a></li>
+<li><a href="#animation">- 动画效果</a></li>
+<li><a href="#age_verification">- 年龄验证</a></li>
+<li><a href="#social_media">- 社交媒体</a></li>
+<li><a href="#checkout">- 结账</a></li>
+</ul>
+</li>
+<li><a href="#collection_page">系列页面</a>
+<ul class="nav">
+<li><a href="#collection_banner">- 系列横幅</a></li>
+<li><a href="#breadcrumb">- 面包屑导航</a></li>
+<li><a href="https://www.adornthemes.com/knowledge-base/sub-collections/" rel="noopener" target="_blank">- 子系列</a></li>
+<li><a href="#collection_main">- 系列页面</a></li>
+<li><a href="#sidebar">- 页面侧边栏</a></li>
+<li><a href="#filters_dynamic">- 动态筛选（Dynamic filters）</a></li>
+<li><a href="#filters_by_tags">- 按商品标签筛选</a></li>
+</ul>
+</li>
+<li><a href="#product_page">商品页面</a> </li>
+<li><a href="#page_setup">页面设置</a>
+<ul class="nav">
+<li><a href="#contact">- 联系我们</a></li>
+<li><a href="#about">- 关于我们</a></li>
+<li><a href="#FAQs">- 常见问题（FAQs）</a></li>
+<li><a href="#wishlist">- 心愿单</a></li>
+<li><a href="#lookbook">- 穿搭画册（Lookbook）</a></li>
+<li><a href="#blog">- 博客</a></li>
+</ul>
+</li>
+<li><a href="https://www.adornthemes.com/knowledge-base/how-to-create-a-new-page-template/" rel="noopener" target="_blank">Create custom page</a></li>
+<li><a href="#theme_modal">主题弹窗/抽屉</a>
+<ul class="nav">
+<li><a href="#exit_popup">- 退出弹窗</a></li>
+<li><a href="#newsletter_popup">- 订阅弹窗</a></li>
+<li><a href="#product_notification">- 商品通知弹窗</a></li>
+<li><a href="#quickview_popup">- 快速查看弹窗</a></li>
+<li><a href="#mobile_toolbar">- 移动端工具栏</a></li>
+</ul>
+</li>
+<li><a href="#translations">语言翻译</a></li>
+<li><a href="#credit">致谢</a></li>
+<li><a href="#themesupport">主题支持</a></li>
+</ul>
+</nav>
+</div>
+<a class="support-ticket" href="https://www.adornthemes.com/support/" rel="noopener" target="_blank">创建支持工单</a>
+<div id="documenter_content">
+<div class="top-bar">
+<h1>
+<a class="logo" href="./" title="Avone Shopify Theme Documentation">Avone 6.0 Shopify 主题文档</a>
+</h1>
+<div class="right-buttons"><a href="https://www.adornthemes.com/product/avone-shopify-theme/#theme-demo" rel="noopener" target="_blank">查看演示</a><a href="https://www.youtube.com/watch?v=FUz4B4eYa90&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=2&amp;t=0s" rel="noopener" target="_blank">视频教程</a><a href="https://www.adornthemes.com/product/avone-shopify-theme/" rel="noopener" target="_blank">立即购买</a></div>
+</div>
+<h3 class="version-note"><a class="important-link" href="index-5.x.html" style="border:0;"> 👉<strong> 点击此处查看 5.x 及更早版本的文档。</strong></a></h3>
+<section class="welcome" id="documenter_cover">
+<div> <h3>感谢您的购买！</h3>
+  在本文档中，我们主要介绍了需要分步指导的区块和设置。 <br/>
+  基础且一目了然的设置仅作简要列出，您可以直接在相应的区块中轻松理解。 <br/>
+<br/>
+  如果本帮助文件中未涵盖您的问题、您需要进一步说明，或遇到任何与主题相关的问题，<br/>
+  请随时创建一个<a href="https://www.adornthemes.com/support/" rel="noopener" target="_blank"><strong> 支持工单</strong> </a> ——我们的支持团队将竭诚为您提供帮助。 <br/>
+<br/>
+  衷心感谢您的支持！下方将为您提供安装和使用我们主题的详细说明。<br/>
+<br/>
+  祝好！😊 </div>
+<a href="https://www.adornthemes.com/product/avone-shopify-theme/?add-to-cart=107793" rel="noopener" target="_blank"> <img alt="Save on Avone shopify theme" src="https://www.adornthemes.com/documentation/avone/images/get15-off.jpg"/> </a>
+</section>
+<section id="whyAvone">
+<div class="fl jcsb">
+<div>
+<h2 class="fl jcsb">为什么选择 Avone 主题？ <a class="btn-watch" href="https://www.youtube.com/watch?v=FUz4B4eYa90&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=17&amp;t=0s" rel="noopener" target="_blank" title="Watch Video">主题预览</a> </h2>
+<hr/>
+<p> Avone 高级 Shopify 主题凭借多项显著优势脱颖而出。首先，其时尚现代的设计具有高度可定制性，让您能够打造与目标受众产生共鸣的独特品牌形象。 </p>
+<h3>用户友好的界面：</h3>
+<p> Avone 高级 Shopify 主题的一大核心优势在于其用户友好的界面。不同技术水平的用户都能轻松上手，无需深入的编程知识即可实现所需更改。这种易用性让您可以将更多精力放在品牌建设上，而不必陷入繁琐的技术细节。</p>
+<h3>免费主题安装：</h3>
+<p>您可以申请<strong>免费主题安装服务</strong>。购买后，请创建一个<a href="https://www.adornthemes.com/support/" rel="noopener" target="_blank"><strong>支持工单</strong></a>，提供您的主题购买代码（Purchase Code），并申请主题安装。 </p>
+<h3>移动端优化： </h3>
+<p> 在当今移动优先的时代，Avone 确保您的商店在从桌面端到智能手机的所有设备上都能呈现出色效果，从而提升客户参与度与销售额。</p>
+<h3>高性能与高速度：</h3>
+<p> Avone 针对性能进行了深度优化，确保快速加载——这对于留住访客和提升整体用户满意度至关重要。</p>
+<h3>定期更新与支持：</h3>
+<p>Avone 主题的开发团队持续发布更新，不仅修复问题，还根据用户反馈不断推出新功能和改进。 <br/>
+<br/>您将获得可靠的客户支持以及详尽的文档，帮助您快速解决任何问题。</p>
+<h3>社区反馈：</h3>
+<p>许多用户在论坛和评价中赞扬了 Avone 主题的灵活性与设计，这些真实好评为其卓越品质提供了有力保障。</p>
+<p>总而言之，Avone 高级 Shopify 主题集美观设计、性能优势、易用性、必备工具兼容性、完善的支持服务以及扩展潜力于一身——这些都是建立成功在线零售业务的关键要素，使其成为您的理想之选。 </p>
+</div>
+<div class="freestore">
+<h2>还没有商店？ </h2>
+<p>不用担心！点击下方链接即可免费创建商店，前三个月仅需支付 $1。</p>
+<hr/>
+<h3></h3>
+<a href="https://shopify.pxf.io/DVdV3o" rel="sponsored nofollow noopener" target="_blank"> <img alt="Create a free shopify store" height="800" src="https://www.adornthemes.com/documentation/avone/images/free-shopify-store.webp" width="600"/> </a> </div>
+</div>
+</section>
+<section id="theme_installation">
+<div class="fl jcsb">
+<div>
+<h2>安装指南</h2>
+<hr/>
+<p>安装过程简单快捷。我们建议您阅读 <a href="https://help.shopify.com/" rel="noopener" target="_blank"><strong>Shopify 官方手册</strong></a>，以全面了解主题自定义的各个方面。</p>
+<div class="info">
+<p><span>提示！</span> 如果您不想花费时间自行安装主题和设置商店，欢迎联系我们获取付费商店搭建服务。 <br/>您可以直接发送电子邮件至 <a href="mailto:info@adornthemes.com">info@adornthemes.com</a>。我们会尽快与您联系。 </p>
+<p> <span>还没有商店？</span> 您可以发送电子邮件至 <a href="mailto:info@adornthemes.com">info@adornthemes.com</a>。 <br/>
+          我们将为您创建一个不限试用期的开发商店（Development Store）。当商店准备上线时，您可以转移<strong>所有权</strong>。 </p>
+</div>
+</div>
+</div>
+</section>
+<section id="install_theme">
+<h2>安装主题</h2>
+<hr/>
+<h3>安装默认演示 – Home 1</h3>
+<p><strong>第 1 步：</strong> 从 ThemeForest 下载主题压缩包。 <a href="https://themeforest.net/downloads" rel="noopener" target="_blank"><strong>https://themeforest.net/downloads</strong></a> [ 请确保您已登录 ThemeForest - https://themeforest.net/ ]</p>
+<p><strong>第 2 步：</strong> 解压下载的压缩包中的所有文件，找到<strong> “avone-install-vx.x.x.zip”</strong> 文件。这是主题默认演示的 zip 文件，请将该文件安装到您的 Shopify 商店中。 </p>
+<p><strong>第 3 步：</strong> 登录您的 Shopify 商店，前往 Themes（主题）→ 点击 “Add theme（添加主题）” → 上传 zip 文件。 <a href="https://shopify.com/admin/themes" rel="noopener" target="_blank"><strong>点击此处</strong></a></p>
+<p><img alt="Install avone shopify theme Default Demo" class="border" height="605" src="https://www.adornthemes.com/documentation/avone/images/avone-install-1.jpg" width="1000"/></p>
+<p><strong>第 4 步：</strong> 点击 <strong>Publish（发布）</strong> 按钮以发布新主题</p>
+<hr/>
+<h3>安装预设首页皮肤</h3>
+<p><strong>第 1 步：</strong> 按照上述第 1 步至第 3 步操作</p>
+<p><strong>第 2 步：</strong> 现在打开您从 themeforest.net 下载的 <strong>"Demo Preset  - 6.0"</strong> 文件夹。</p>
+<p><img alt="Avone shopify theme package" class="border" height="204" src="https://www.adornthemes.com/documentation/avone/images/avone-install-2.jpg" width="511"/></p>
+<p>只需复制预设模板文件夹中以下文件里的所有数据，然后粘贴到您商店主题中的同名文件里即可。 <br/>
+<strong>index.json<br/>
+    settings_data.json<br/>
+    header-group.json <br/>
+    footer-group.json</strong> </p>
+<p>请按照以下步骤完成操作。</p>
+<br/>
+<p><strong>第 3 步：</strong>在 Preset（预设模板）文件夹中，您将看到所有可用皮肤的文件夹。打开您想要安装的皮肤文件夹。</p>
+<p> <a href="https://www.adornthemes.com/product/avone-shopify-theme/#theme-demo" rel="noopener" target="_blank"><u><strong>点击此处</strong> </u></a>查看所有可用的首页皮肤/演示。</p>
+<p>在选定的皮肤文件夹中，您将看到上述四个文件 </p>
+<table>
+<tbody><tr>
+<td><p><img alt="Demo pre-sets" class="border" height="261" src="https://www.adornthemes.com/documentation/avone/images/avone-install-3.jpg?new" width="383"/></p></td>
+<td><p><img alt="Avone shopify theme demo files" class="border" height="261" src="https://www.adornthemes.com/documentation/avone/images/avone-install-4-new.jpg" width="383"/></p></td>
+</tr>
+</tbody></table>
+<p><strong>第 4 步：</strong> 找到您刚刚上传的 Avone 主题。 <strong>点击三点图标，然后点击 Edit Code（编辑代码）。</strong>
+</p><p><img alt="Shopify theme library: open the Avone theme actions menu and click Edit code" class="border" height="380" src="https://www.adornthemes.com/documentation/avone/images/avone-install-5.jpg" width="730"/></p>
+<p><strong>第 5 步：</strong> 找到 <strong>Templates（模板）</strong> 文件夹并打开 <strong>index.json</strong> 文件。</p>
+<p><strong>第 6 步：</strong> 选中并删除此文件中的所有数据，然后粘贴复制的预设模板数据（第 3 步中复制的 index.json 文件数据），并 <strong>点击 Save（保存）</strong>。 </p>
+<p><img alt="Shopify code editor: open templates/index.json to paste the Avone demo preset" class="border" height="493" src="https://www.adornthemes.com/documentation/avone/images/avone-install-6-new.jpg" width="927"/></p>
+<p><strong>第 7 步：</strong> 找到 <strong>Config（配置）</strong> 文件夹并打开 <strong>settings_data.json</strong> 文件。</p>
+<p><strong>第 8 步：</strong> 选中并删除此文件中的所有数据，然后粘贴复制的预设模板数据（第 3 步中复制的 settings_data.json 文件数据），并 <strong>点击 Save（保存）</strong>。 </p>
+<p><img alt="Shopify code editor: open config/settings_data.json to paste the Avone demo preset" class="border" height="420" src="https://www.adornthemes.com/documentation/avone/images/avone-install-7-new.jpg" width="927"/></p>
+<p><strong>第 9 步： </strong>对 <strong>header-group.json 和 footer-group.json</strong> 文件执行相同操作。 <br/>
+    前往您的商店文件，找到这两个文件，将它们现有的数据替换为预设模板文件夹中的数据（见第 3 步）并保存。</p>
+<p><strong>第 10 步：</strong>默认情况下，您上传的主题处于未发布状态，您的商店当前启用的是另一个主题。在完成主题配置和设置后，您可以发布新主题。 </p>
+<p><strong>第 11 步：</strong> 点击 <strong>Publish（发布）</strong> 按钮以发布新主题</p>
+</section>
+<section id="install_app">
+<h2>推荐应用</h2>
+<hr/>
+<ol class="steps inside">
+<li>
+<h3>Shopify Search &amp; Discovery - 免费 </h3>
+<p>自定义您的商店搜索、筛选和产品推荐，从而提升产品相关性并促进销售。 </p>
+<p> <a class="clrblue" href="https://apps.shopify.com/search-and-discovery?search_id=aec9a9bf-e8b7-4342-83ed-2feb409eb0ad&amp;surface_detail=+Shopify+Search+%26+Discovery+&amp;surface_inter_position=1&amp;surface_intra_position=4&amp;surface_type=search"><strong>点击此处获取此应用</strong></a></p>
+</li>
+<li>
+<h3><a class="clrblue" href="https://loox.io/app/AdornLoox" rel="sponsored nofollow noopener" target="_blank">Loox Product Review 应用 - 获取延长的 30 天免费试用 </a></h3>
+<ul>
+<li>带图片的产品评价能建立更多信任。 <br/>要启用 Loox Product Review，请安装此应用： <a class="clrblue" href="https://loox.io/app/AdornLoox" rel="sponsored nofollow noopener" target="_blank"><strong>点击此处获取此应用</strong></a></li>
+</ul>
+</li>
+<li>
+<h3><a class="clrblue" href="https://your.omnisend.com/nXgkQM" rel="sponsored nofollow noopener" target="_blank">Omnisend：顶级邮件与短信营销 – 享 9 折优惠 </a></h3>
+<ul>
+<li>Omnisend 是一款全面的站内电商营销解决方案，涵盖从通过<br/>
+          弹窗和注册表单收集订阅者，到通过电子邮件和短信实现首单转化的全流程<a href="https://your.omnisend.com/nXgkQM" rel="sponsored nofollow noopener" target="_blank"> <strong>点击此处获取此应用</strong></a></li>
+</ul>
+</li>
+<li>
+<h3><a class="clrblue" href="https://vitals.app/shopify/12345289" rel="sponsored nofollow noopener" target="_blank"> Vitals: Reviews, Bundles, AI - 获取 40 天免费试用</a></h3>
+<ul>
+<li>配备 AI Studio 的一体化营销应用：评价、捆绑销售、追加销售、页面与视频生成器</li>
+<li><a class="clrblue" href="https://vitals.app/shopify/12345289" rel="sponsored nofollow noopener" target="_blank"><strong>点击此处获取此应用</strong></a></li>
+</ul>
+</li>
+<li>
+<h3><a class="clrblue" href="https://subscription-admin.appstle.com/affiliates?fpr=adorn" rel="sponsored nofollow noopener" target="_blank">Appstle Subscriptions 应用 - 免费安装，提供免费试用。 </a></h3>
+<ul>
+<li>Appstle 提供 Shopify 上最强大且可高度定制的订阅功能</li>
+<li><a class="clrblue" href="https://subscription-admin.appstle.com/affiliates?fpr=adorn" rel="sponsored nofollow noopener" target="_blank"><strong>点击此处获取此应用及优惠</strong></a></li>
+</ul>
+</li>
+<li>
+<h3><a class="clrblue" href="https://parcelpanel.com/?ref=5e39Ispm" rel="sponsored nofollow noopener" target="_blank">Parcel Panel Order Tracking - 提供免费套餐及试用。</a></h3>
+<ul>
+<li>通过品牌化的售后物流追踪体验提升客户满意度并促进销售。</li>
+<li><a class="clrblue" href="https://parcelpanel.com/?ref=5e39Ispm" rel="sponsored nofollow noopener" target="_blank"><strong>点击此处获取此应用</strong></a></li>
+</ul>
+</li>
+<li>
+<h3><a class="clrblue" href="https://pagefly.io/?ref=gGyCj2T6&amp;target=app-listing" rel="sponsored nofollow noopener" target="_blank">PageFly Landing Page Builder - 免费安装</a> </h3>
+<ul>
+<li>
+<p>无需编写代码即可打造精美的网页，提供更高级的自定义功能以转化访客。 <br/>
+            PageFly 适合各类用户，从初次开店的店主到快速成长的商家以及专业代理机构均适用。 </p>
+</li>
+<li>
+<p> <a class="clrblue" href="https://pagefly.io/?ref=gGyCj2T6&amp;target=app-listing" rel="sponsored nofollow noopener" target="_blank"><strong>点击此处获取此应用</strong></a></p>
+</li>
+</ul>
+</li>
+<li>
+<h3><a class="clrblue" href="https://partners.secomapp.com/apps/affiliate/adorntm" rel="sponsored nofollow noopener" target="_blank">UpPromote Affiliate &amp; Referral - 14 天免费试用</a> </h3>
+<ul>
+<li>
+<p>功能完善、简单易用的推荐与联盟营销应用，深受顶级品牌和专家信赖，助力提升营收。 <br/>
+            探索 UpPromote 强大的网红营销与推荐计划，通过真实口碑赢得用户青睐与品牌信赖</p>
+</li>
+<li>
+<p> <a class="clrblue" href="https://partners.secomapp.com/apps/affiliate/adorntm" rel="sponsored nofollow noopener" target="_blank"><strong>点击此处获取此应用</strong></a></p>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="store_configration">
+<h2>基础配置</h2>
+<hr/>
+<p>请在您的商店中按照以下必填设置进行配置。</p>
+<br/>
+<a class="btn-watch" href="https://www.youtube.com/watch?v=I99LcNsCsag&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=5" rel="noopener" target="_blank" title="Watch Video">观看视频  </a><br/>
+<br/>
+</section>
+<section id="registration">
+<h2>启用客户账户 </h2>
+<hr/>
+<code><a href="https://shopify.com/admin/settings/checkout" rel="noopener" target="_blank">From your store Admin  → Click Settings → Locate <strong>Customer accounts</strong> </a></code>
+<p>按如下方式操作并点击 <strong>Save（保存）</strong></p>
+<br/>
+<img alt="Shopify customer accounts settings: show login links and choose legacy accounts" class="border" height="292" src="https://www.adornthemes.com/documentation/avone/images/shipping-rate.jpg" width="725"/> </section>
+<section id="shippingrate">
+<h2>设置运费</h2>
+<hr/>
+<p><code><a href="https://shopify.com/admin/settings/shipping" rel="noopener" target="_blank">From your store Admin → Click Settings → Locate <strong>Shipping and delivery</strong> </a></code></p>
+<p> 请按照此说明配置您的运费： <a href="https://help.shopify.com/en/manual/shipping/rates-and-methods"><strong>Shopify 官方文章</strong></a></p>
+</section>
+<section id="currency_setting">
+<h2>货币设置</h2>
+<hr/>
+<p><code><a href="https://shopify.com/admin/settings/general" rel="noopener" target="_blank">From your store Admin → Click Settings → Locate General → <strong>Store defaults</strong> </a></code></p>
+<ul>
+<li>
+<p>点击 <strong>三点图标 → Change currency formatting（更改货币格式）</strong> <br/>
+<br/>
+<img alt="Shopify store defaults: change store currency formatting" class="border" height="287" src="https://www.adornthemes.com/documentation/avone/images/currency.jpg" width="728"/> </p>
+</li>
+<li>
+<p>更新以下字段 </p>
+<p class="copytext">将 HTML with currency（含货币的 HTML）更改为
+        <input id="line1" type="text" value="&lt;span class=money&gt;${{amount}} USD&lt;/span&gt;"/>
+<button onclick="copyToClipboard('#line1')">复制代码行</button>
+</p>
+<p class="copytext">将 HTML without currency（不含货币的 HTML）更改为
+        <input id="line2" type="text" value="&lt;span class=money&gt;${{amount}}&lt;/span&gt;"/>
+<button onclick="copyToClipboard('#line2')">复制代码行</button>
+</p>
+<script>
+function copyToClipboard(element) {
+  var $temp = $("<input>");
+  $("body").append($temp);
+  $temp.val($(element).val()).select();
+  document.execCommand("copy");  
+  $temp.remove();
+   alert("Copied the text: " + $(element).val());
+}
+</script>
+</li>
+</ul>
+</section>
+<section id="navigation">
+<h2>Navigation（导航）</h2>
+<hr/>
+<a class="btn-watch" href="https://www.youtube.com/watch?v=H2ccQZs0h90&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=2" rel="noopener" target="_blank">观看视频</a><br/>
+<br/>
+<h4>本部分将帮助您了解如何在商店中添加系列和商品。</h4>
+<p>以下链接将帮助您清晰了解如何设置新商店<br/>
+    在创建商店导航之前，请先了解如何创建系列。</p>
+<ul>
+<li><a href="https://help.shopify.com/en/manual/products/collections" rel="noopener" target="_blank">如何创建系列？</a></li>
+<li><a href="https://help.shopify.com/en/manual/products/add-update-products#add-a-new-product" rel="noopener" target="_blank">如何创建商品？</a></li>
+<li> <a href="https://help.shopify.com/en/manual/online-store/menus-and-links/editing-menus#add-menu-item" rel="noopener" target="_blank">如何创建新菜单</a></li>
+<li> <a href="https://help.shopify.com/en/manual/online-store/menus-and-links/drop-down-menus" rel="noopener" target="_blank">如何创建下拉菜单</a> </li>
+</ul>
+</section>
+<section id="create_menu">
+<h2>如何创建新菜单</h2>
+<hr/>
+<h3> 您可以在菜单中创建系列、商品、页面或博客的链接列表</h3>
+<code><a href="https://shopify.com/admin/admin/menus" rel="noopener" target="_blank">From your store admin → Click <strong>Content</strong> → <strong>Menus</strong> → </a> </code>
+<p class="steps"><strong>步骤</strong><br/>
+</p><ul class="steps">
+<li>点击 Create menu（创建菜单）→ 添加“Name（名称）”，然后点击“add menu item（添加菜单项）”</li>
+<li> 添加 Label（标签）、Link（链接），然后点击 Add（添加）</li>
+<li>以此类推，添加所有菜单项并点击 Save（保存）。</li>
+</ul>
+<p><img alt="Shopify admin Content &gt; Menus: create a new menu and add menu items" class="border" height="539" src="https://www.adornthemes.com/documentation/avone/images/main-menu-new.jpg" width="1106"/></p>
+</section>
+<section id="single_link">
+<h2>单个链接 - 无下拉菜单/大型下拉菜单</h2>
+<hr/>
+<p><strong>预览</strong></p>
+<p><img alt="Avone header with single menu links and no dropdown" class="lazyload" height="40" src="https://www.adornthemes.com/documentation/avone/images/single-link.jpg" width="628"/></p>
+<code>In the theme editor →   Click <strong>Header</strong> →   Add block→   Click <strong>Single Link</strong></code>
+<p>设置 Link Name（链接名称），选择 Menu Link（菜单链接）并点击 Save（保存）。对所有需要显示的菜单项重复此步骤。</p>
+<p><img alt="Avone theme editor: add a Single link block to the header" class="border" height="739" src="https://www.adornthemes.com/documentation/avone/images/single-link-settings.webp" width="964"/></p>
+</section>
+<section id="dropdown_menu">
+<h2>下拉菜单</h2>
+<hr/>
+<br/>
+<p><strong>预览下拉菜单</strong></p>
+<p><img alt="Avone dropdown menu with level 1 to level 4 menu items" class="lazyload" height="241" src="https://www.adornthemes.com/documentation/avone/images/dropdown.jpg" width="687"/></p>
+<p><strong>第 1 步： </strong> 创建下拉菜单。下方附有截图。 <a href="https://help.shopify.com/en/manual/sell-online/online-store/menus-and-links/drop-down-menus" rel="noopener" target="_blank"><strong>点击此处</strong></a> 了解详情。 </p><br/>
+<br/>
+<p><img alt="Shopify menu items nested in levels for an Avone dropdown menu" class="lazyload" height="537" src="https://www.adornthemes.com/documentation/avone/images/dropdown-1.jpg" width="645"/></p>
+<p><strong>第 2 步： </strong></p>
+<code>In the theme editor →   Click <strong> Header </strong> →   Add block→    Click <strong>Dropdown Menu</strong></code>
+<p>设置 Link Name（链接名称）、Menu Link（菜单链接）并选择下拉菜单</p>
+<p><img alt="Avone theme editor: add a Dropdown menu block and select its submenu" class="border" height="546" src="https://www.adornthemes.com/documentation/avone/images/dropdown-2.webp" width="911"/></p>
+</section>
+<section id="megamenu_simple">
+<h2>Megamenu Simple（基础大型下拉菜单）</h2>
+<hr/>
+<ul class="steps">
+<li><strong>预览 Megamenu Simple（基础大型下拉菜单）</strong></li>
+<li>最多可显示 6 列菜单</li>
+<li>最多可显示右侧列或底部图片 4 张</li>
+</ul>
+<p><img alt="Avone simple megamenu with link columns and promo images" class="lazyload" height="886" src="https://www.adornthemes.com/documentation/avone/images/mmsimple-1.webp" width="1756"/></p>
+<p> <strong>第 1 步： </strong> </p>
+<code><a href="https://shopify.com/admin/admin/menus" rel="noopener" target="_blank">From your store admin → Click <strong>Content</strong> → <strong>Menus</strong> → Click <strong>Add menu</strong></a> </code>
+<p> 按下图所示添加带有子菜单项的菜单项（下方截图仅供参考）</p>
+<p><img alt="Shopify menu items for the Avone simple megamenu" class="lazyload" height="572" src="https://www.adornthemes.com/documentation/avone/images/mmsimple-2.jpg" width="687"/></p>
+<p><strong>第 2 步： </strong> </p>
+<code>In the theme editor →   Click <strong> Header </strong> →   Add block→    Click <strong>MM Simple</strong></code>
+<p>添加 Link Name（链接名称）、Menu Link（菜单链接），选择菜单、选择列数，设置横幅图片（可选）。</p>
+<p><img alt="Avone theme editor: MM Simple block settings with submenu and image column" class="lazyload" height="799" src="https://www.adornthemes.com/documentation/avone/images/mmsimple-3.webp" width="1400"/></p>
+<p><img alt="Avone simple megamenu with images shown in a bottom row" class="lazyload" height="780" src="https://www.adornthemes.com/documentation/avone/images/mmsimple-4.webp" width="1542"/></p>
+</section>
+<section id="megamenu_products">
+<h2>Megamenu Products（商品大型下拉菜单）</h2>
+<hr/>
+<ul>
+<li><strong>Megamenu Products（商品大型下拉菜单）预览</strong></li>
+<li>最多可显示 5 列菜单</li>
+<li>最多可显示 5 列商品（可启用滑块轮播）</li>
+<li>显示横幅</li>
+</ul>
+<p><img alt="Avone products megamenu with category links and best seller products" class="lazyload" height="669" src="https://www.adornthemes.com/documentation/avone/images/mmproducts-1.webp" width="1536"/></p>
+<code>In the theme editor →   Click <strong> Header </strong> →   Add block→    Click <strong>MM Products</strong></code>
+<ul class="steps">
+<li>设置 Links Name（链接名称）、Menu Link（菜单链接）并选择要显示链接的菜单。</li>
+<li>选择商品并设置每行显示的商品数量，启用滑块以轮播展示商品。
+    </li><li>设置横幅列宽，选择图片、标题、副标题、按钮和链接。</li>
+</ul>
+<p><img alt="Avone theme editor: MM Products block with products and banner settings" class="lazyload" height="827" src="https://www.adornthemes.com/documentation/avone/images/mmproducts-2.webp" width="1536"/></p>
+</section>
+<section id="megamenu_columnimage">
+<h2>Megamenu Top Image Columns（顶部图片列大型下拉菜单）</h2>
+<hr/>
+<ul>
+<li><strong>Megamenu Top Image Columns（顶部图片列大型下拉菜单）预览</strong></li>
+<li>最多可显示 5 列顶部带图片的菜单</li>
+<li>最多可显示 5 个带标题和链接的图片横幅</li>
+</ul>
+<p><img alt="Avone megamenu with top image columns" class="lazyload" height="426" src="https://www.adornthemes.com/documentation/avone/images/mmtopimg-1.jpg" width="827"/></p>
+<p><strong>第 1 步： </strong></p>
+<code><a href="https://shopify.com/admin/admin/menus" rel="noopener" target="_blank">From your store admin → Click <strong>Content</strong> → <strong>Menus</strong> → Click <strong>Add menu</strong></a> </code>
+<p>添加带有子菜单项的菜单。要使用此大型下拉菜单，请为每一列创建不同的菜单。 </p>
+<p> 例如：如果您想显示 4 列来展示女装（Women）、男装（Men）、童装（Kids）和配饰（Accessories）系列，请为每一列分别创建 4 个包含子菜单链接的不同菜单。</p>
+<p>查看此文章了解更多详情： <a href="https://help.shopify.com/en/manual/sell-online/online-store/menus-and-links#adding-a-new-menu" rel="noopener" target="_blank"><strong>如何创建菜单？</strong></a></p>
+<p><strong>第 2 步： </strong> </p>
+<code>In the theme editor →   Click <strong>Header</strong> →   Add block→    Click <strong>MM Top Image Columns</strong></code>
+<p>设置 Link Name（链接名称）、Menu Link（菜单链接），并为要显示的每一列设置标题、图片、图片链接并选择菜单</p>
+<p><img alt="Avone theme editor: MM Top image columns block column settings" class="lazyload" height="638" src="https://www.adornthemes.com/documentation/avone/images/mmtopimg-2.webp" width="1350"/></p>
+</section>
+<section id="megamenu_links">
+<h2>Megamenu Links with Image（带图片链接的大型下拉菜单）</h2>
+<hr/>
+<ul class="steps">
+<li><strong>预览 Megamenu Links with Image（带图片链接的大型下拉菜单）</strong></li>
+<li>按列显示带标题的图片</li>
+<li>最多可选择 6 列图片</li>
+</ul>
+<img alt="Avone megamenu links with category images" class="lazyload" height="462" src="https://www.adornthemes.com/documentation/avone/images/mmlinksimage-1.jpg" width="780"/>
+<p><strong>第 1 步： </strong> </p>
+<code><a href="https://shopify.com/admin/admin/menus" rel="noopener" target="_blank">From your store admin → Click <strong>Content</strong> → <strong>Menus</strong> → Click <strong>Add menu</strong></a> </code>
+<p>创建包含菜单项的基础菜单，如下方截图所示</p>
+<p><img alt="Shopify menu items with matching image files for the Avone megamenu" class="lazyload" height="548" src="https://www.adornthemes.com/documentation/avone/images/mmlinksimage-2.jpg" width="664"/></p>
+<p><strong>第 2 步： </strong> </p>
+<p>为每个菜单项上传与菜单项名称相同的图片。例如，对于菜单项 <strong>Womens</strong>，请从以下路径上传 womens.jpg 文件： <strong>商店后台 → Content（内容）→ Files（文件）</strong> </p>
+<p><strong>第 3 步： </strong> </p>
+<code>In the theme editor →   Click <strong> Header </strong> →   Add block→    Click <strong> MM Links with Image</strong></code>
+<p>设置 Link Name（链接名称）、Menu Link（菜单链接），选择菜单并选择列数</p>
+<p><img alt="Avone theme editor: MM Links with image block settings" class="border" height="700" src="https://www.adornthemes.com/documentation/avone/images/mmlinksimage-3.webp" width="304"/></p>
+</section>
+<section id="megamenu_advaced">
+<h2>Advanced Megamenu - Vertical menu（高级大型下拉菜单 - 垂直菜单）</h2>
+<hr/>
+<ul>
+<li>在左侧最多以 5 列显示菜单项和子菜单项</li>
+<li>在右侧为左侧的每个主菜单项显示对应的系列<br/>
+<br/>
+</li>
+<p><img alt="Avone advanced vertical megamenu with submenu links and products" class="border" height="478" src="https://www.adornthemes.com/documentation/avone/images/mm-advanced1.webp" width="1232"/></p>
+</ul>
+<p><strong>第 1 步： </strong> </p>
+<code><a href="https://shopify.com/admin/admin/menus" rel="noopener" target="_blank">From your store admin → Click Content → Menus → Click Add menu</a> </code>
+<p>按下图所示添加带有子菜单项的菜单（截图仅供参考） </p>
+<p><img alt="Shopify menu with sub menu items for the Avone advanced megamenu" class="lazyload" height="743" src="https://www.adornthemes.com/wp-content/uploads/2019/06/mm-advanced.jpg" width="900"/></p>
+<p><strong>第 2 步： </strong> </p>
+<code>In the theme editor →   Click <strong> Header </strong> →   Add block→    Click <strong> Add MM Advanced</strong></code>
+<p>添加标题、链接，选择子菜单，并设置子菜单链接的列数</p>
+<p>启用 <strong>Show products?（显示商品？）</strong> 以在菜单右侧为每个主链接显示商品。 </p>
+<p>设置要显示的商品、商品数量上限和列宽</p>
+</section>
+<section id="megamenu_collections">
+<h2>Megamenu Collections（系列大型下拉菜单）</h2>
+<hr/>
+<ul>
+<li>显示带图片和标题的系列</li>
+<li>最多可按 10 列或多行显示系列 </li>
+</ul>
+<p><img alt="Avone collections megamenu showing collection images" class="border" height="295" src="https://www.adornthemes.com/documentation/avone/images/mm-collection-1.webp" width="1229"/></p>
+<p><strong>第 1 步： </strong> </p>
+  要在商店中显示系列大型下拉菜单，请先在 Shopify 商店后台创建一个菜单 <br/>
+<br/>
+<code><a href="https://shopify.com/admin/admin/menus" rel="noopener" target="_blank">From your store admin → Click Content → Menus → Click Add menu</a> </code>
+<p>添加菜单项，为您创建的每个菜单项选择系列链接（截图仅供参考）。 </p>
+<p><img alt="Shopify Categories menu used for the Avone collections megamenu" class="border" height="671" src="https://www.adornthemes.com/documentation/avone/images/mm-collection-2.webp" width="655"/></p>
+<p><strong>第 2 步： </strong> </p>
+<code>In the theme editor →   Click <strong> Header </strong> →   Add block→    Click <strong> Add MM Advanced</strong></code>
+<ul>
+<li>添加标题、链接，选择菜单。</li>
+<li>显示系列图片并管理外观样式。</li>
+<li>设置系列标题的字体大小并选择系列的显示列数</li>
+<li>点击 Save（保存）</li>
+</ul>
+</section>
+<section id="megamenu_labels">
+<h2>菜单标签（可选）</h2>
+<hr/>
+<code>In the theme editor → Click Theme settings → Navigation → Scroll down to <strong>"Menu labels"</strong> </code>
+<p>根据需要设置 Menu Label 1 至 Menu Label 5（菜单标签 1 至 5）</p>
+<p><img alt="Avone theme settings: menu label text and background colors" class="border" height="780" src="https://www.adornthemes.com/documentation/avone/images/m-labels-1.webp" width="333"/></p>
+<p>为主菜单项设置菜单标签，请前往 <strong>页眉区块（Header）</strong> 并点击菜单项</p>
+<p><img alt="Avone theme editor: add a label to a megamenu title" class="border" height="747" src="https://www.adornthemes.com/documentation/avone/images/m-labels-2.webp" width="1050"/></p>
+<p>为子菜单项设置菜单标签</p>
+<code>From your store admin → Click Online Store →  Click <strong>Content</strong> → <strong>Menus</strong> → Select Menu  → Click on Menu items</code>
+<p><img alt="Avone menu labels added to menu item titles" class="lazyload" height="684" src="https://www.adornthemes.com/documentation/avone/images/m-labels-3.webp" width="1520"/></p>
+</section>
+<section id="header">
+<h2>页眉（Header）</h2>
+<hr/>
+<p><a class="btn-watch hide" href="https://www.youtube.com/watch?v=H1MTOgw51oM&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=10" title="Watch Video">页眉配置   </a></p>
+<code>In the theme editor → Under Header Group → click on <strong> Add section</strong></code>
+<p> 提供四种主要页眉样式供您设计选择： <strong>Inline Header（单行页眉）、Big Search Header（大搜索框页眉）、Menu Bottom Header（菜单置底页眉）和 Hamburger Header（汉堡菜单页眉）。</strong> </p>
+<p>除主页眉外，您还可以启用 <strong>Top Header（顶部栏）</strong>，显示 <strong>促销文本</strong>，并添加其他实用区块以 <strong>推广优惠或突出显示</strong> 重要信息。</p>
+<br/>
+<p><img alt="Avone theme editor: add a header section to the header group" class="border" height="450" src="https://www.adornthemes.com/documentation/avone/images/header-section-1.webp" width="612"/></p>
+<br/>
+<p>开始自定义页眉以满足您的业务需求。页眉选项非常灵活。 <br/>
+    您可以轻松通过此 <a href="https://avon-demo.myshopify.com/pages/header-styles" rel="noopener" target="_blank"> <strong>页眉区块</strong> </a> 中的所有可用选项实现任何页眉设计。 </p>
+<br/>
+<p>设置与选项</p>
+<p><img alt="Avone header layouts with promotion bar, top header and scrolling content" class="border" height="817" src="https://www.adornthemes.com/documentation/avone/images/header-section-2.webp" width="1546"/></p>
+<br/>
+<p><img alt="Avone header menu inline section settings" class="border" height="839" src="https://www.adornthemes.com/documentation/avone/images/header-section-3.webp" width="1543"/></p>
+</section>
+<section id="footer">
+<h2>页脚（Footer）</h2>
+<hr/>
+<p><a class="btn-watch hide" href="https://www.youtube.com/watch?v=MQqor5MPXlw&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=11" title="Watch Video">页脚配置   </a></p>
+<div class="info hide"><a href="https://avon-demo.myshopify.com/pages/flexible-footer-styles" rel="noopener" target="_blank"><strong>查看所有页脚样式</strong> → </a></div>
+<br/>
+<code>In the theme editor → Scroll down to bottom <strong>Footer Group</strong> → click <strong>Footer</strong> setion</code>
+<p>Avone 提供了非常灵活的页脚选项和子块。 <br/>
+    您可以轻松添加或删除任何子块，在几秒钟内更改商店页脚，打造理想的页脚效果。</p>
+<br/>
+<p><img alt="Avone theme editor: add blocks to the footer section" class="border" height="685" src="https://www.adornthemes.com/documentation/avone/images/footer-section-1.webp" width="862"/></p>
+<p>设置与选项</p>
+<p><img alt="Avone footer settings: copyright text, payment icons and colors" class="border" height="843" src="https://www.adornthemes.com/documentation/avone/images/footer-section-2.webp" width="1545"/></p>
+<p><img alt="Avone footer contact details block settings" class="border" height="881" src="https://www.adornthemes.com/documentation/avone/images/footer-section-3.webp" width="1749"/></p>
+<p><img alt="Avone footer menu block settings" class="border" height="631" src="https://www.adornthemes.com/documentation/avone/images/footer-section-4.webp" width="1744"/></p>
+<p><img alt="Avone footer newsletter custom block settings" class="border" height="677" src="https://www.adornthemes.com/documentation/avone/images/footer-section-5.webp" width="1500"/></p>
+</section>
+<section id="cart">
+<h2>Cart Drawer（抽屉式购物车）</h2>
+<hr/>
+<code>In the theme editor  → Click "Theme settings" icon → Locate <strong>Cart</strong></code>
+<p>请根据商店需要进行必要的设置，这些设置将应用于<strong> 抽屉式购物车，其中部分设置也将应用于购物车页面</strong>。</p>
+<img alt="Avone theme settings: cart icon style and cart count colors" class="lazyload" height="616" src="https://www.adornthemes.com/documentation/avone/images/cart-1.webp" width="1394"/> <img alt="Avone cart drawer settings with notes, coupon and gift wrap" class="lazyload" height="1025" src="https://www.adornthemes.com/documentation/avone/images/cart-2.webp" width="1428"/> <img alt="Avone cart drawer with free shipping message and product recommendations" class="lazyload" height="863" src="https://www.adornthemes.com/documentation/avone/images/cart-3.webp" width="1403"/> </section>
+<section id="theme_sections">
+<h2>区块 + 子块（Sections + Blocks）</h2>
+<hr/>
+<p>区块允许用户只需点击几下，即可轻松在商店首页和内页添加或移动内容，从而创建所需的布局。<br/>
+    您可以在桌面端或移动端视图中实时预览您的更改</p>
+<p>共有 <strong>50 多个区块和 17 多个子块 </strong> 可供使用。您可以随时根据需要添加、更新、重新排序和删除任何区块。</p>
+<div class="note message"> <span> ℹ️ </span> <span>每个区块内的所有设置和选项都直观易懂。 <br/>
+    不过，如果您有任何疑问或需要协助，请随时提交支持工单。</span> </div>
+<div class="section-list">
+<div class="linklist">
+<h4><strong>商品</strong></h4>
+<ul>
+<li><a href="#featured_product">Featured Product（精选商品）</a> </li>
+<li><a href="#products_carousel">Products Carousel（商品轮播）</a> </li>
+<li><a href="#products_listing">Products Listing（商品列表）</a> </li>
+<li><a href="#products_tabs">Products Tabs（商品选项卡）</a> </li>
+<li><a href="#products_banner">Products with Banner（带横幅的商品）</a> </li>
+<li><a href="#shop_the_look">Shop the Look（搭配购买）</a> </li>
+<li><a href="#instagram_shop">Instagram Shop（Instagram 购物）</a> </li>
+<li><a href="#lookbook_shop">Lookbook Shop（造型册购物）</a> </li>
+<li><a href="#shoppable_videos">Shoppable Videos（可购物视频）</a> </li>
+</ul>
+</div>
+<div class="linklist">
+<h4><strong>系列列表</strong></h4>
+<ul>
+<li><a href="#collections_gradient">Gradient overlay（渐变叠加）</a></li>
+<li><a href="#collections_text_below">Text below（下方文字）</a> </li>
+<li><a href="#collections_text_on_hover">Text on hover（悬停显示文字）</a></li>
+<li><a href="#collections_text_overlay">Text overlay（文字叠加）</a> </li>
+</ul>
+</div>
+<div class="linklist">
+<h4><strong>文本</strong></h4>
+<ul>
+<li><a href="#countdown">Countdown timer（倒计时）</a> </li>
+<li><a href="#offer_bar">Offer Bar（优惠栏）</a></li>
+<li><a href="#offer_bar_columns">Offer bar : columns（优惠栏：分栏）</a> </li>
+<li><a href="#richtext">Rich Text（富文本）</a> </li>
+<li><a href="#scrolling_text">Scrolling content（滚动内容）</a> </li>
+<li><a href="#testimonial">Testimonial（客户评价）</a> </li>
+<li><a href="#text_with_icons">Text with Icons（带图标文本）</a></li>
+</ul>
+</div>
+<div class="linklist">
+<h4><strong>图片</strong></h4>
+<ul>
+<li><a href="#slideshow">Slideshow（幻灯片）</a> </li>
+<li><a href="#slideshow_split">Slideshow split（分屏幻灯片）</a> </li>
+<li><a href="#logo_list">Brands list（品牌列表）</a> </li>
+<li><a href="#image_carousel">Image Carousel（图片轮播）</a> </li>
+<li><a href="#before_after">Image comparison（图片对比）</a> </li>
+<li><a href="#image_gallery">Image Gallery（图片画廊）</a> </li>
+<li><a href="#image_masonry">Instagram</a> </li>
+</ul>
+</div>
+<div class="linklist">
+<h4><strong>品牌故事</strong></h4>
+<ul>
+<li><a href="#blog_list">Blog post（博客文章）</a> </li>
+<li><a href="#faqs">FAQs（常见问题）</a> </li>
+<li><a href="#featured_banner">Featured Banner（精选横幅）</a> </li>
+<li><a href="#banner_with_text">Image with text（图文混排）</a> </li>
+<li><a href="#layered_images_with_text">Layered Images with Text（多层图文）</a> </li>
+<li><a href="#multicolumn">Multicolumn（多列）</a> </li>
+<li><a href="#scrolling_image">Scrolling images（滚动图片）</a> </li>
+<li><a href="#video">Video（视频）</a> </li>
+<li><a href="#video_in_background">Video in Background（背景视频）</a></li>
+</ul>
+</div>
+<div class="linklist">
+<h4><strong>横幅</strong></h4>
+<ul>
+<li><a href="#grid_banners">Grid Banners（网格横幅）</a> </li>
+<li><a href="#hero_banner">Hero Banner（首图横幅）</a> </li>
+<li><a href="#masonry_banners">Masonry Banners（瀑布流横幅）</a> </li>
+</ul>
+</div>
+<div class="linklist">
+<h4><strong>布局</strong></h4>
+<ul>
+<li><a href="#custom_content">Custom Content（自定义内容）</a> </li>
+<li><a href="#custom_content_masonry">Custom content masonry（自定义瀑布流内容）</a> </li>
+<li>Custom liquid（自定义 Liquid）</li>
+<li>Divider（分隔线）</li>
+</ul>
+</div>
+<div class="linklist">
+<h4><strong>联系</strong></h4>
+<ul>
+<li><a href="#contact_form">Contact Form（联系表单）</a></li>
+<li><a href="#map">Map（地图）</a> </li>
+<li><a href="#news">Newsletter signup（电子报订阅）</a></li>
+<li><a href="#store_locator">Store Locator（门店定位）</a></li>
+</ul>
+</div>
+<div class="linklist">
+<h4><strong>子块</strong></h4>
+<ul class="two-column-list">
+<li><a href="#">Icon（图标）</a> </li>
+<li><a href="#">Heading（标题）</a> </li>
+<li><a href="#">Text（文本）</a> </li>
+<li><a href="#">Button（按钮）</a> </li>
+<li><a href="#">Button group（按钮组）</a> </li>
+<li><a href="#">Image（图片）</a> </li>
+<li><a href="#">Image banner（图片横幅）</a> </li>
+<li><a href="#">Video（视频）</a> </li>
+<li><a href="#">Social media（社交媒体）</a> </li>
+<li><a href="#">Countdown（倒计时）</a></li>
+<li><a href="#">Collection（系列）</a> </li>
+<li><a href="#">Product（商品）</a> </li>
+<li><a href="#">Accordion（折叠面板）</a> </li>
+<li><a href="#">Email signup（邮箱订阅）</a> </li>
+<li><a href="#">Popup links（弹窗链接）</a> </li>
+<li><a href="#">Custom code（自定义代码）</a> </li>
+<li><a href="#">Group（分组）</a> </li>
+<li><a href="#">Divider（分隔线）</a> </li>
+</ul>
+</div>
+</div>
+<p><code>From your shopify store admin → Click "Online Store" → Locate theme you want to customize → <br/>
+    Click <strong>Edit theme</strong> button → Click "Add section" to add below sections</code></p>
+<img alt="Avone theme editor: add a banner section" class="border" height="568" src="https://www.adornthemes.com/documentation/avone/images/section-1.webp" width="917"/><br/>
+<br/>
+<img alt="Avone theme editor: collections and contact sections" class="border" height="554" src="https://www.adornthemes.com/documentation/avone/images/section-2.webp" style="margin-right: 20px;" width="648"/> <img alt="Avone theme editor: image and layout sections" class="border" height="554" src="https://www.adornthemes.com/documentation/avone/images/section-6.webp" width="648"/> <br/>
+<br/>
+<img alt="Avone theme editor: storytelling sections" class="border" height="554" src="https://www.adornthemes.com/documentation/avone/images/section-4.webp" style="margin-right: 20px;" width="648"/> <img alt="Avone theme editor: text and testimonials sections" class="border" height="554" src="https://www.adornthemes.com/documentation/avone/images/section-5.webp" width="648"/><br/>
+<br/>
+<img alt="Avone theme editor: image and layout sections" class="border" height="554" src="https://www.adornthemes.com/documentation/avone/images/section-6.webp" style="margin-right: 20px;" width="648"/><br/>
+<br/>
+<img alt="Avone theme editor: blocks available inside a section" class="border" height="572" id="blocks" src="https://www.adornthemes.com/documentation/avone/images/blocks.webp" width="1069"/> </section>
+<section id="products_rows">
+<h2>Products Rows（商品行）</h2>
+<hr/>
+<p><code> In the theme editor →   Click "Add section"  →   Search section "Products Rows" and click to add</code> </p>
+<p><img alt="Avone products rows section" class="lazyload" height="678" src="https://www.adornthemes.com/documentation/avone/images/p-rows-1.jpg" width="740"/></p>
+<h3 style="margin-bottom: 20px">设置与设计选项</h3>
+<p><img alt="Avone products rows section settings and design options" class="lazyload" height="812" src="https://www.adornthemes.com/documentation/avone/images/p-rows-2.jpg" width="895"/> </p>
+</section>
+<section id="featured_product">
+<h2>Featured Product（精选商品）</h2>
+<hr/>
+<p><code> In the theme editor →   Click "Add section"  →   Search section "Featured Product" and click to add</code> </p>
+<p>它可以帮助您推广特定商品，而无需展示整个系列。</p>
+<p> 在 Avone v5.0 中，Featured Product（精选商品）区块配备了子块，您可以在区块内移动这些子块以更改区块本身的布局。 <br/>
+    有关子块及其详细信息，请查看商品页区块。 </p> <br/>
+<video autoplay="" controls="" height="510" width="900">
+<source src="images/featured-product.mp4" type="video/mp4"/>
+<source src="images/featured-product.mp4" type="video/ogg"/>
+    您的浏览器不支持 video 标签。 </video>
+<br/>
+</section>
+<section id="products_carousel">
+<h2>Products : carousel（商品：轮播）</h2>
+<hr/>
+<p>展示畅销商品或新品上市商品</p>
+<p><code> In the theme editor →   Click "Add section"  →   Search section "Products : carousel" and click to add </code> </p>
+<p><img alt="Avone products carousel section" class="lazyload" height="328" src="https://www.adornthemes.com/documentation/avone/images/p-slider-1.jpg" width="805"/></p>
+</section>
+<section id="products_listing">
+<h2>Products : listing（商品：列表） </h2>
+<hr/>
+<p>在有限空间内展示更多数量的商品</p>
+<p><code> In the theme editor →   Click "Add section"  →   Search section "Products : listing" and click to add.</code> </p>
+<p> <img alt="Avone products listing section" class="border" height="488" src="https://www.adornthemes.com/documentation/avone/images/products-col.jpg" width="934"/> </p>
+</section>
+<section id="products_tabs">
+<h2>Products : tabs（商品：选项卡） </h2>
+<hr/>
+<p>顾客无需离开页面，即可在不同选项卡之间切换查看来自不同系列的商品。 <br/>通过将系列分组到选项卡下，缩短页面长度</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Products : tabs " and click to add </code> <br/>
+<p><img alt="Avone products tabs section" class="border" height="559" src="https://www.adornthemes.com/documentation/avone/images/tab-slider-1.webp" width="1000"/></p>
+</section>
+<section id="products_banner">
+<h2>Products with Banner（带横幅的商品） </h2>
+<hr/>
+<p>当您希望在商品旁突出显示特别促销活动时，可使用此区块</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Products : with banner " and click to add </code> <br/>
+<p><img alt="Avone products with banner section" class="border" height="789" src="https://www.adornthemes.com/documentation/avone/images/products-banner.webp" width="1156"/></p>
+</section>
+<section id="shop_the_look">
+<h2>Shop the Look（搭配购买）</h2>
+<hr/>
+<p>使用 Shop the Look（搭配购买）区块，通过现成的搭配组合激发顾客的购买灵感。 <br/>当您的商品搭配在一起展示效果更佳时，此区块最为适用。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Shop the look" and click to add </code> <br/>
+<p><img alt="Avone shop the look section" class="border" height="699" src="https://www.adornthemes.com/documentation/avone/images/shop-the-look.webp" width="1200"/></p>
+</section>
+<section id="instagram_shop">
+<h2>Instagram Shop（Instagram 购物）</h2>
+<hr/>
+<p>在您的商店中展示 Instagram 图片，呈现真实生活中的商品穿搭效果，激发顾客复刻同款造型的灵感。 <br/>此区块有助于鼓励购物者探索并购买他们在您的社交帖子中看到的精选商品。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Instagram shop" and click to add </code> <br/>
+<p><img alt="Avone Instagram shop section" class="border" height="681" src="https://www.adornthemes.com/documentation/avone/images/instagram-shop.jpg" width="1200"/></p>
+</section>
+<section id="lookbook_shop">
+<h2>Lookbook shop（造型集选购）</h2>
+<hr/>
+<p>使用此区块展示精选造型或搭配好的商品组合。<br/> 它非常适合用于季节性系列、活动发布，或者当您希望通过生活方式图片激发顾客灵感并鼓励他们购买整套造型时使用。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Lookbook shop" and click to add </code> <br/>
+<p><a href="https://www.adornthemes.com/different-collection-banner-style/" rel="noopener" target="_blank"><strong>点击此处查看更多网格样式</strong></a></p>
+<p><img alt="Avone lookbook shop section" class="border" height="802" src="https://www.adornthemes.com/documentation/avone/images/lb-shop-1.jpg" width="1100"/></p>
+</section>
+<section id="shoppable_videos">
+<h2>Shoppable videos（可购物视频）</h2>
+<hr/>
+<p>此区块展示商品的实际使用效果，并允许顾客直接从视频中购买精选商品。非常适合用于演示、教程和商品亮点展示。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Shoppable videos" and click to add </code> <br/>
+<p><img alt="Avone shoppable videos section" class="border" height="407" src="https://www.adornthemes.com/documentation/avone/images/videos.webp" width="1200"/></p>
+</section>
+<section id="collections_gradient">
+<h2> Gradient overlay（渐变叠加）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Gradient overlay" and click to add </code> <br/>
+<p><img alt="Avone collections gradient overlay section" class="lazyload" height="267" src="https://www.adornthemes.com/documentation/avone/images/collection-list-1.webp" width="1013"/></p>
+</section>
+<section id="collections_text_below">
+<h2> Collections : Text below（系列：文字位于下方）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Text below" and click to add </code> <br/>
+<p><img alt="Avone collections text below section" class="lazyload" height="232" src="https://www.adornthemes.com/documentation/avone/images/collection-list-2.webp" width="885"/></p>
+<br/>
+<p><img alt="Avone collections text below section, second style" class="lazyload" height="306" src="https://www.adornthemes.com/documentation/avone/images/collection-list-5.webp" width="1000"/></p>
+</section>
+<section id="collections_text_on_hover">
+<h2> Collections : Text on hover（系列：悬停显示文字）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Text on hover" and click to add </code> <br/>
+<p><img alt="Avone collections text on hover section" class="lazyload" height="189" src="https://www.adornthemes.com/documentation/avone/images/collection-list-4.webp" width="1000"/></p>
+</section>
+<section id="collections_text_overlay">
+<h2>Collections : Text overlay（系列：文字叠加）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Text overlay" and click to add </code> <br/>
+<p><img alt="Avone collections text overlay section" class="lazyload" height="318" src="https://www.adornthemes.com/documentation/avone/images/collection-list-3.webp" width="1000"/></p>
+</section>
+<section id="countdown">
+<h2>Countdown（倒计时）</h2>
+<hr/>
+<p>Countdown Timer（倒计时器）区块通过在商店中显示限时优惠<br/>或即将到来的活动倒计时，帮助营造紧迫感并提高转化率。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Countdown timer" and click to add </code> <br/>
+<p><img alt="Avone countdown section" class="lazyload borders" height="89" src="https://www.adornthemes.com/documentation/avone/images/countdown.jpg" width="1188"/></p>
+</section>
+<section id="offer_bar">
+<h2>Offer bar (Text Carousels)（优惠栏 - 文字轮播）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Offer bar" and click to add </code> <br/>
+<p>显示商店促销文本、系列信息或商店信息</p>
+<p><img alt="Avone offer bar text carousel section" class="border" height="53" src="https://www.adornthemes.com/documentation/avone/images/offer-bar.jpg" width="1231"/></p>
+</section>
+<section id="offer_bar_columns">
+<h2>Offer bar : columns（优惠栏：多列） </h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Offer bar : columns" and click to add </code> <br/>
+<p>显示商店促销文本、系列信息或商店信息</p>
+<p><img alt="Avone offer bar columns section" class="lazyload" height="82" src="https://www.adornthemes.com/documentation/avone/images/offer-bar-columns.jpg" width="1200"/></p>
+</section>
+<section id="richtext">
+<h2>Rich text（富文本）</h2>
+<hr/>
+<p>此区块用于突出显示重要信息、促销内容、品牌故事或公告。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Rich Text Block" and click to add </code> <br/>
+<h3 style="margin-bottom: 20px"> 核心亮点 </h3>
+<ul class="steps">
+<li>添加图片、标题、文本、按钮等内容...</li>
+<li>管理各项的字体大小、颜色和行高</li>
+</ul>
+</section>
+<section id="scrolling_text">
+<h2>Scrolling content（滚动内容）</h2>
+<hr/>
+<p>在水平滚动布局中持续移动显示包含图片或图标的内容。</p>
+<p>此区块以引人入胜的滚动格式突出显示品牌特色、服务、优惠或促销信息。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Scrolling content" and click to add </code> <br/>
+<p><img alt="Avone scrolling content section" class="border" height="543" src="https://www.adornthemes.com/documentation/avone/images/scrolling-text-1.webp" width="1541"/></p>
+<p><img alt="Avone scrolling content section, second style" class="border" height="357" src="https://www.adornthemes.com/documentation/avone/images/scrolling-text-2.webp" width="1538"/></p>
+</section>
+<section id="testimonial">
+<h2>Testimonials（客户评价）</h2>
+<hr/>
+<p>展示客户评价与反馈，以建立信任感和社交认证。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Testimonials" and click to add </code> <br/>
+<p><img alt="Avone testimonials section, design 1" class="border" height="335" src="https://www.adornthemes.com/documentation/avone/images/testimonial-1.jpg" width="917"/></p>
+<p><img alt="Avone testimonials section, design 2" class="border" height="384" src="https://www.adornthemes.com/documentation/avone/images/testimonial-2.jpg" width="900"/></p>
+<p><img alt="Avone testimonials section, design 3" class="border" height="384" src="https://www.adornthemes.com/documentation/avone/images/testimonial-3.jpg" width="1279"/></p>
+<p><img alt="Avone testimonials section, design 4" class="border" height="459" src="https://www.adornthemes.com/documentation/avone/images/testimonial-4.jpg" width="1000"/></p>
+<p><img alt="Avone testimonials section, design 5" class="border" height="483" src="https://www.adornthemes.com/documentation/avone/images/testimonial-5.jpg" width="1200"/></p>
+</section>
+<section id="text_with_icons">
+<h2>Text with icons（图文图标）</h2>
+<hr/>
+<p>Text with Icons（图文图标）区块主要用于展示商店优势、突出商品特性、显示服务保障，从而快速建立客户信任</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Text with icons" and click to add </code> <br/>
+<p><img alt="Avone text with icons section" class="lazyload" height="99" src="https://www.adornthemes.com/documentation/avone/images/store-info.jpg" width="1191"/></p>
+</section>
+<section id="slideshow">
+<h2>Slideshow（幻灯片）</h2>
+<hr/>
+<p>Slideshow（幻灯片）区块允许您展示包含图片、文字和按钮的多张横幅幻灯片。 <br/>它主要用作首页顶部的首图横幅区块，用于突出展示促销活动、新品上架或重要公告</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Slideshow" and click to add </code> <br/>
+<p><img alt="Avone slideshow section" class="lazyload" height="487" src="https://www.adornthemes.com/documentation/avone/images/slideshow-1.jpg" width="1200"/></p>
+</section>
+<section id="slideshow_split">
+<h2>Slideshow split（分栏幻灯片）</h2>
+<hr/>
+<p>此区块以时尚的分栏布局展示两张图片和一栏内容。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Slideshow split" and click to add </code> <br/>
+<p><img alt="Avone slideshow split section" class="border" height="418" src="https://www.adornthemes.com/documentation/avone/images/slideshow-split-1.webp" width="1200"/></p>
+<p><img alt="Avone slideshow split section, second style" class="border" height="418" src="https://www.adornthemes.com/documentation/avone/images/slideshow-split-2.webp" width="1200"/></p>
+</section>
+<section id="logo_list">
+<h2>Brands list（品牌列表）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Brands list" and click to add</code> <br/>
+<p><img alt="Avone brands list section" class="lazyload" height="122" src="https://www.adornthemes.com/documentation/avone/images/logo-list.jpg" width="862"/></p>
+</section>
+<section id="image_carousel">
+<h2>Image carousel（图片轮播）</h2>
+<hr/>
+<p>在滑动布局中展示多张图片。用于展示 Instagram 风格的动态或生活方式图片。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Image carousel" and click to add</code> <br/>
+<p><img alt="Avone image carousel section" class="border" height="362" src="https://www.adornthemes.com/documentation/avone/images/image-carousel.webp" width="1222"/></p>
+</section>
+<section id="before_after">
+<h2>Image comparison（图片对比）</h2>
+<hr/>
+<p>Image Comparison（图片对比）区块允许您展示两张图片，并通过可拖动的滑块直观地对比它们</p>
+<p>此区块非常适合用于演示商品效果、前后变化或差异对比。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Image comparison" and click to add</code> <br/>
+<p><img alt="Avone image comparison before and after section" class="border" height="639" src="https://www.adornthemes.com/documentation/avone/images/before-after.webp" width="1200"/></p>
+</section>
+<section id="image_gallery">
+<h2>Image gallery（图片画廊）</h2>
+<hr/>
+<p>此区块有助于以极具视觉吸引力的方式展示系列、生活方式摄影、促销活动或造型集。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Image gallery" and click to add</code> <br/>
+<p><img alt="Avone image gallery section" class="border" height="790" src="https://www.adornthemes.com/documentation/avone/images/image-gallery.webp" width="786"/></p>
+</section>
+<section id="image_masonry">
+<h2>Image masonry（瀑布流图片）</h2>
+<hr/>
+<p>Image masonry（瀑布流图片）区块以动态瀑布流（Pinterest 风格）布局展示图片，图片高度各异但按列完美对齐。</p>
+<p>此区块常用于展示 Instagram 动态</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Image masonry" and click to add</code> <br/>
+<p><img alt="Avone image masonry section" class="border" height="728" src="https://www.adornthemes.com/documentation/avone/images/instagram-gallery.webp" width="1200"/></p>
+</section>
+<section id="blog_list">
+<h2>Blog posts（博客文章）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Blog posts" and click to add</code> <br/>
+<p><img alt="Avone blog posts section" class="border" height="596" src="https://www.adornthemes.com/documentation/avone/images/blog-list.jpg" width="1200"/></p>
+</section>
+<section id="faqs">
+<h2>FAQs（常见问题）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "FAQs" and click to add</code> <br/>
+<p><img alt="Avone FAQs section" class="border" height="644" src="https://www.adornthemes.com/documentation/avone/images/faqs-1.webp" width="875"/></p>
+<p><img alt="Avone FAQs section, second style" class="border" height="600" src="https://www.adornthemes.com/documentation/avone/images/faqs-2.webp" width="1230"/></p>
+</section>
+<section id="featured_banner">
+<h2>Featured banner（精选横幅）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Featured banner" and click to add</code> <br/>
+<p><img alt="Premium Shopify Theme -Featured banner" class="border" height="602" src="https://www.adornthemes.com/documentation/avone/images/featured-banner.webp" width="1170"/></p>
+</section>
+<section id="banner_with_text">
+<h2>Image with text（图文并排）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Image with text" and click to add </code> <br/>
+<p><img alt="Avone image with text section" class="lazyload" height="466" src="https://www.adornthemes.com/documentation/avone/images/img-text.jpg" width="926"/></p>
+</section>
+<section id="layered_images_with_text">
+<h2>Layered images with text（层叠图文）</h2>
+<hr/>
+<p>展示多张重叠图片以及一个包含标题、文本、按钮及更多子块的内容区域。 <br/>
+        这将营造出一种现代、时尚且富有视觉吸引力的布局。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Layered images with text" and click to add </code> <br/>
+<p><img alt="Avone layered images with text section" class="border" height="652" src="https://www.adornthemes.com/documentation/avone/images/image-layer.webp" width="1215"/></p>
+</section>
+<section id="multicolumn">
+<h2>Multicolumn（多列内容）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Multicolumn" and click to add </code> <br/>
+<p><img alt="Avone multicolumn section" class="border" height="614" src="https://www.adornthemes.com/documentation/avone/images/multicolumn.webp" width="1200"/></p>
+</section>
+<section id="scrolling_image">
+<h2>Scrolling image（滚动图片）</h2>
+<hr/>
+<p>通过动态效果讲述品牌故事。此区块展示与文本内容并排垂直滚动的图片。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Scrolling image" and click to add </code> <br/>
+<p><img alt="Avone scrolling image section" class="border" height="892" src="https://www.adornthemes.com/documentation/avone/images/image-scroll.webp" width="856"/></p>
+</section>
+<section id="video">
+<h2>Video popup（弹窗视频）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Video" and click to add </code> <br/>
+<p><img alt="Avone video popup section" class="lazyload" height="507" src="https://www.adornthemes.com/documentation/avone/images/video.webp" width="1200"/></p>
+</section>
+<section id="video_in_background">
+<h2>Video in background（背景视频）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Video in background" and click to add </code> <br/>
+<p><img alt="Avone video in background section" class="lazyload" height="854" src="https://www.adornthemes.com/documentation/avone/images/video-preview.jpg" width="1200"/></p>
+</section>
+<section id="grid_banners">
+<h2>Grid Banners（网格横幅）</h2>
+<hr/>
+<p>作为瀑布流横幅的替代方案。Grid Banners（网格横幅）区块按预定义的网格布局展示多个横幅。 <br/>每个横幅包含图片、标题、文本和链接。 </p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Grid Banners" and click to add </code> <br/>
+<p>共有七种不同样式可用于展示网格横幅。 <a href="https://www.adornthemes.com/different-grid-style/" rel="noopener" target="_blank"><strong>点击此处查看所有网格样式。</strong></a></p>
+<p><img alt="Avone grid banners section" class="lazyload" height="321" src="https://www.adornthemes.com/documentation/avone/images/grid-banners-1.jpg" width="870"/></p>
+</section>
+<section id="hero_banner">
+<h2>Hero Banner（首图横幅）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Hero banner" and click to add </code> <br/>
+<p data-end="205" data-start="94">该 <strong data-end="114" data-start="98">Hero Section（首图横幅区块）</strong> 提供多种布局样式和内容位置，以匹配您的品牌设计。</p>
+<p data-end="232" data-start="207">您可以轻松自定义：内容位置（居左、居中、居右）、文本对齐方式、背景图片或颜色、按钮样式、位置等</p>
+<p data-end="543" data-start="394">这种灵活性使您能够打造吸睛的第一印象，并有效突出显示重要的促销活动、系列或公告。</p>
+<p><strong>借助支持的主题子块</strong>，您可以在首图横幅中添加各种 <a href="#blocks"><strong>类型的子块</strong></a> — 不仅限于文本。这使您能够创建更具动态感和吸引力的布局。</p>
+<div class="warning message"> <span>⚠️</span> <span>视差效果在移动端视图中不起作用。</span> </div>
+<br/>
+<br/>
+<p><img alt="Avone hero banner section" class="lazyload" height="438" src="https://www.adornthemes.com/documentation/avone/images/hero.webp" width="1000"/></p>
+<section id="masonry_banners">
+<h2>Masonry banners (Collection banners)（瀑布流横幅 - 系列横幅） </h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  → click "Masonry banners" </code> <br/>
+<p>Masonry Banner（瀑布流横幅）区块以时尚、错落的网格布局展示多个横幅。它有助于在您的首页上打造现代且吸睛的设计 <br/>
+    每个横幅可包含：图片、标题、副标题、按钮，以及指向系列、商品或自定义 URL 的链接 <strong><a href="https://www.adornthemes.com/different-collection-banner-style/" rel="noopener" target="_blank">点击此处查看更多样式</a></strong></p>
+<p><img alt="Avone masonry collection banners section" class="lazyload" height="422" src="https://www.adornthemes.com/documentation/avone/images/cb-1.jpg" width="755"/></p>
+</section>
+<section id="custom_content">
+<h2>Custom content（自定义内容）</h2>
+<hr/>
+<p>Custom Content（自定义内容）区块允许您通过在一个区块中添加不同类型的子块来创建灵活的布局。 <br/>
+    此区块旨在让您无需编写自定义代码即可最大限度地控制内容编排。 </p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Custom content" and click to add</code> <br/>
+<p><img alt="Avone custom content section" class="border" height="508" src="https://www.adornthemes.com/documentation/avone/images/custom-content.webp" width="1200"/></p>
+</section>
+<section id="custom_content_masonry">
+<h2>Custom content : masonry（自定义内容：瀑布流）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Custom content : masonry" and click to add</code> <br/>
+<p><img alt="Avone custom content masonry section" class="border" height="611" src="https://www.adornthemes.com/documentation/avone/images/c-m-block.jpg" width="968"/></p>
+</section>
+<section id="contact_form">
+<h2>Contact form（联系表单）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Contact form" and click to add </code> <br/>
+<p><img alt="Avone contact form section" class="border" height="534" src="https://www.adornthemes.com/documentation/avone/images/contact-form.webp" width="730"/></p>
+</section>
+<section id="map">
+<h2>Map（地图）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Map" and click to add</code> <br/>
+<p><img alt="Avone map section" class="lazyload" height="403" src="https://www.adornthemes.com/documentation/avone/images/map.jpg" width="908"/></p>
+</section>
+<section id="news">
+<h2>Newsletter（邮件订阅）</h2>
+<hr/>
+<code> In the theme editor →   Click "Add section"  →  Search section "Newsletter" and click to add </code> <br/>
+<p><img alt="Avone newsletter section" class="border" height="199" src="https://www.adornthemes.com/documentation/avone/images/newsletter.jpg" width="672"/></p>
+<br/>
+<p><img alt="Avone newsletter section, second style" class="border" height="78" src="https://www.adornthemes.com/documentation/avone/images/newsletter.webp" width="1000"/></p>
+</section>
+<section id="store_locator">
+<h2>Store locator（门店定位）</h2>
+<hr/>
+<p> Store Locator（门店定位）区块允许您展示实体门店位置以及详细地址和交互式地图。</p>
+<code> In the theme editor →   Click "Add section"  →  Search section "Store locator" and click to add </code> <br/>
+<p><img alt="Avone store locator section" class="border" height="554" src="https://www.adornthemes.com/documentation/avone/images/store-locator.webp" width="1000"/></p>
+<br/>
+</section>
+<section id="theme_settings">
+<h2>Themes Settings（主题设置）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings" icon→ </code> <br/>
+<p>此处列出了所有全局主题设置</p>
+<p><img alt="Avone theme settings panel list" class="lazyload" height="870" src="https://www.adornthemes.com/documentation/avone/images/theme-settings.webp" width="329"/></p>
+</section>
+<section id="layout">
+<h2>Layout（布局）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Layout Style"</code> <br/>
+<h3 style="margin-bottom: 20px"> 核心亮点 </h3>
+<ul class="steps">
+<li> 设置商店布局宽度和背景</li>
+<li>设置全宽区块的左右外边距</li>
+<li>选择区块标题样式并设置字体的设计选项</li>
+</ul>
+<p><img alt="Avone theme settings: layout and section heading options" class="border" height="885" src="https://www.adornthemes.com/documentation/avone/images/layout.webp" width="696"/></p>
+</section>
+<section id="general">
+<h2>General（常规）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "General"</code> <br/>
+<br/>
+<p><img alt="Avone theme settings: general options with free shipping message and scroll to top" class="border" height="889" src="https://www.adornthemes.com/documentation/avone/images/general.webp" width="1428"/></p>
+</section>
+<section id="typography">
+<h2>Typography and colors（排版与颜色）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Typography and colors"</code> <br/>
+<h3 style="margin-bottom: 20px"> 核心亮点 </h3>
+<ul class="steps">
+<li>选择字体库：Google 或 Shopify</li>
+<li>设置正文、标题和页面标题的排版样式</li>
+<li>设置表单字段的颜色</li>
+<li>设置箭头的可见性和颜色 </li>
+<li>设置全店通用的其他颜色</li>
+<li>设置弹窗的背景遮罩颜色、模糊不透明度和圆角半径</li>
+</ul>
+</section>
+<section id="buttons">
+<h2>Buttons（按钮）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Buttons"</code> <br/>
+  设置全店通用按钮的排版和颜色。<br/>
+  共有三种实心按钮、两种边框按钮和一种链接样式 </section>
+<section id="navigation_style">
+<h2>Navigation（导航）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Navigation"</code> <br/>
+  自定义商店主菜单（顶部导航）和移动端菜单的排版、颜色与样式，以契合您的品牌形象并提升用户体验。<br/>
+</section>
+<section id="search">
+<h2>Store search（商店搜索）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Search"</code> <br/>
+  自定义显示在页眉区块中的商店搜索抽屉或搜索框的设计。 <br/>
+<br/>
+  您可以添加抽屉标题，并设置排版、颜色和边框。<br/>
+  此外，您还可以通过显示以下内容来增强搜索体验：
+  <ul>
+<li><strong> 热门搜索关键词</strong> 以便快速访问</li>
+<li><strong>推荐商品</strong> 基于热门程度</li>
+<li><strong>精选系列 </strong>以引导顾客浏览</li>
+</ul>
+<p><img alt="Avone search page with popular searches and popular products" class="border" height="529" src="https://www.adornthemes.com/documentation/avone/images/search.webp" width="770"/></p>
+</section>
+<section id="products_grid">
+<h2>Products grid（商品网格）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Products grid"</code> <br/>
+<p>这是全局商品网格设置。这些设置将被单个区块的网格设置覆盖</p>
+<p><img alt="Avone products grid settings: grid style and image options" class="border" height="804" src="https://www.adornthemes.com/documentation/avone/images/grid-1.webp" width="616"/></p>
+<p><img alt="Avone products grid settings: color swatch, title and price" class="border" height="819" src="https://www.adornthemes.com/documentation/avone/images/grid-2.webp" width="1193"/></p>
+<p><img alt="Avone products grid settings: countdown, badges and sale labels" class="border" height="809" src="https://www.adornthemes.com/documentation/avone/images/grid-3.webp" width="909"/></p>
+</section>
+<section id="product_swatch">
+<h2>Product swatches（商品色板）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Product swatches"</code> <br/>
+<br/>
+  添加多属性选项名称，以在商品页面和商品网格上显示颜色色板。
+  
+  您还可以为以下两者配置色板样式：
+  <ul>
+<li>颜色色板</li>
+<li>非颜色色板（例如尺码、材质等）</li>
+</ul>
+<p><img alt="Avone product page color swatches" class="border" height="682" src="https://www.adornthemes.com/documentation/avone/images/product-2.webp" width="1259"/></p>
+</section>
+<section id="sizechart">
+<h2>Size chart（尺码表）</h2>
+<hr/>
+<code> In the theme editor →   Select "Products → Default product" from top dropdown menu→  Locate "Size chart"</code> <br/>
+  添加多属性选项名称（例如 Size、Dimension、Taille、Velikost、Talla、Taglia），以在商品页面上显示尺码表<br/>
+<br/>
+<p><img alt="Avone theme settings: size chart link on the product page" class="border" height="797" src="https://www.adornthemes.com/documentation/avone/images/size-chart.webp" width="1383"/></p>
+</section>
+<section id="Currency">
+<h2>Currency &amp; Language（货币与语言）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Currency &amp; Language"</code> <br/>
+<div class="dispaly-table">
+<div class="dispaly-table-cell">
+<p><img alt="Avone theme settings: currency and language switcher" class="lazyload" height="842" src="https://www.adornthemes.com/documentation/avone/images/currrency-settings.webp" width="1463"/></p>
+</div>
+<div class="dispaly-table-cell">
+<ul>
+<li>
+<p><strong>启用货币转换：</strong></p>
+<p>勾选以在商店中显示货币 </p>
+</li>
+<li>
+<p><strong>格式：</strong></p>
+<p>共有 2 个选项： <strong>Without Currency（不含货币代码）</strong>，例如：$10 和 <strong>With Currency（含货币代码）</strong>，$10 CAD</p>
+</li>
+<li>
+<p><strong>支持的货币： </strong></p>
+<p>添加货币代码，以空格分隔。</p>
+</li>
+<li>
+<p><strong>默认货币： </strong></p>
+<p>输入您要为商店设置的默认货币</p>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="animation">
+<h2>Animations（动画）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Animaton"</code> <br/>
+<br/>
+  此设置允许您在顾客向下滚动页面时，为区块和子块启用平滑的入场动画。 </section>
+<section id="age_verification">
+<h2>Age verification popup（年龄验证弹窗）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Age verification popup"</code> <br/>
+<br/>
+  启用此选项可在访客访问您的商店时显示年龄确认弹窗。 <br/>
+  建议销售酒类、烟草或 CBD 产品等有年龄限制商品的商店使用。 <br/>
+  您可以设置最低年龄并自定义弹窗内容。 </section>
+<section id="social_media">
+<h2>Social Media（社交媒体）</h2>
+<hr/>
+<div class="dispaly-table">
+<div class="dispaly-table-cell">
+<p><img alt="Avone theme settings: social sharing image and social accounts" class="lazyload" height="688" src="https://www.adornthemes.com/documentation/avone/images/social-media.jpg" width="526"/></p>
+</div>
+<div class="dispaly-table-cell">
+<p><img alt="Avone theme settings: social media account links" class="lazyload" height="686" src="https://www.adornthemes.com/documentation/avone/images/social-account.jpg" width="245"/></p>
+</div>
+<div class="dispaly-table-cell">
+<ul>
+<li>
+<p><strong>社交分享选项：</strong></p>
+<p>勾选以在商店中显示社交分享 </p>
+</li>
+<li>
+<p><strong>社交账号：</strong></p>
+<p>输入您希望在商店中显示的社交账号 URL，否则留空 </p>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="checkout">
+<h2>Checkout（结账）</h2>
+<hr/>
+<p>您可以对结账页面（Checkout Page）的横幅、徽标、主内容区域、订单摘要、排版和颜色进行设置。</p>
+<img alt="Shopify checkout settings: banner, logo, colors and typography" class="lazyload" height="445" src="https://www.adornthemes.com/documentation/avone/images/checkout.jpg" width="1000"/> </section>
+<section id="collection_page">
+<h2>系列页面（Collection Page）</h2>
+<hr/>
+<p><a class="btn-watch hide" href="https://www.youtube.com/watch?v=evJ_bwItsiQ&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=13" rel="noopener" target="_blank" title="Watch Video">设置系列页面   </a></p>
+<br/>
+<p><code> In the theme editor → Select "Collections → Default collection" from top dropdown menu → Click <strong>Collection page</strong> (section on right sidebar)</code></p>
+  以下是您可以在系列页面上启用的额外区块，将其与主要的<strong>系列页面</strong>搭配使用，使页面更加现代且易于使用。 <br/>
+<br/>
+  可用区块包括：<br/>
+<ol class="step">
+<li><a href="#collection_banner"><strong>Collection Banner（系列横幅）</strong> – 在系列页面顶部显示促销横幅、文本或特色图片。</a></li>
+<li><a href="#breadcrumb"><strong>Breadcrumbs（面包屑导航）</strong> – 帮助用户轻松导航并了解其当前所在页面位置。</a></li>
+<li><a href="https://www.adornthemes.com/knowledge-base/sub-collections/" rel="noopener" target="_blank"><strong>Sub Collections（子系列） </strong>– 展示相关系列或子系列，以帮助用户更好地发现产品。</a></li>
+<li><a href="#collection_main"><strong>Collection page（主系列页面）</strong> </a></li>
+</ol>
+</section>
+<section id="collection_banner">
+<h2>Collection banner（系列横幅）</h2>
+<hr/>
+  根据您的设计偏好，有多种方式可以显示系列页面横幅。 <br/>
+<br/>
+  在 Collection Banner（系列横幅）中，您可以显示<strong>系列名称、描述文本、倒计时器以及面包屑导航。 </strong> 您可以选择显示：<br/>
+<ol class="step links">
+<li><a href="#compact"><strong>紧凑样式（Compact Style）</strong></a> – 仅带有背景色的极简横幅。这能保持布局简洁明了，同时将注意力集中在产品上。</li>
+<li><a href="#image-banner"><strong>图片横幅样式（Image Banner Style）</strong></a> – 显示带有图片的横幅，以营造更强的视觉冲击力并吸引更多用户注意。</li>
+</ol>
+  这两种样式都有助于提升系列页面的设计效果。您可以选择最符合您品牌审美和营销目标的选项。<br/>
+  在区块中调整横幅高度、背景颜色、标题位置和对齐方式。
+  <h3 id="compact" style="padding-top: 30px;">紧凑样式（Compact Style）</h3>
+<p> <img alt="Avone collection banner compact style" class="border" height="685" src="https://www.adornthemes.com/documentation/avone/images/collection-banner-1.webp" width="1200"/></p>
+<p> <img alt="Avone collection banner with sub collection carousel" class="border" height="427" src="https://www.adornthemes.com/documentation/avone/images/collection-banner-3.webp" width="1231"/></p>
+<p> <img alt="Avone theme editor: add blocks to the collection banner" class="border" height="641" src="https://www.adornthemes.com/documentation/avone/images/collection-banner-2.webp" width="599"/></p>
+<p> <img alt="Avone collection banner height and background settings" class="border" height="883" src="https://www.adornthemes.com/documentation/avone/images/collection-banner-4.webp" width="697"/></p>
+<h3 id="image-banner" style="padding-top: 30px;">图片横幅样式（Image Banner Style）</h3>
+  点击 Select（选择）即可为所有系列显示相同的图片。 <br/>
+<br/>
+  或者选择 Select Dynamic Source（选择动态源），为每个系列自动显示不同的图片。 <br/>
+  您可以使用默认的系列图片，或创建一个<a href="https://www.adornthemes.com/knowledge-base/collection-banner/" rel="noopener" target="_blank"><strong>自定义系列元字段（metafield）</strong></a>，为每个系列分配独特的图片，然后选择该元字段作为动态源。 <br/>
+<br/>
+<p> <img alt="Avone collection banner image style" class="border" height="685" src="https://www.adornthemes.com/documentation/avone/images/collection-banner-5.webp" width="1200"/></p>
+</section>
+<section id="breadcrumb">
+<h2>Breadcrumb（面包屑导航）</h2>
+<hr/>
+  面包屑导航是一种辅助导航元素，可清晰地向用户展示他们在网站层级中的当前位置以及到达该页面的路径。
+  您可以选择在系列页面上显示面包屑导航的方式。<br/>
+<br/>
+  您可以直接从区块中显示面包屑导航，也可以在此处禁用它，改为通过 Collection Banner（系列横幅）子块来显示。<br/>
+  选择最符合您页眉布局和整体设计偏好的选项。<br/>
+<br/>
+<img alt="Avone collection page breadcrumb block" class="border" height="643" src="https://www.adornthemes.com/documentation/avone/images/breadcrumb.webp" width="1200"/> </section>
+<section id="breadcrumb">
+<h2>Breadcrumb（面包屑导航）</h2>
+<hr/>
+  面包屑导航是一种辅助导航元素，可清晰地向用户展示他们在网站层级中的当前位置以及到达该页面的路径。
+  您可以选择在系列页面上显示面包屑导航的方式。<br/>
+<br/>
+  您可以直接从区块中显示面包屑导航，也可以在此处禁用它，改为通过 Collection Banner（系列横幅）子块来显示。<br/>
+  选择最符合您页眉布局和整体设计偏好的选项。<br/>
+<br/>
+<img alt="Avone collection page breadcrumb block" class="border" height="643" src="https://www.adornthemes.com/documentation/avone/images/breadcrumb.webp" width="1200"/> </section>
+<section id="collection_main">
+<h2>Collection page（系列页面）</h2>
+<hr/>
+  您可以在系列页面上显示系列名称、图片和简短描述。如果您选择改为显示 Collection Banner（系列横幅），则可以禁用此选项。<br/>
+<br/>
+  启用 Products Toolbar（产品工具栏）并管理产品布局设置，例如：每行产品数量、分页样式。<br/>
+<br/>
+  从此区块启用 Filter Sidebar（筛选侧边栏），让客户能够轻松筛选产品。
+  
+  有关产品筛选器的详细信息，请参阅下一节。 <br/>
+<br/>
+<img alt="Avone collection page settings: description, product toolbar and products per row" class="border" height="863" src="https://www.adornthemes.com/documentation/avone/images/collection-page-1.webp" width="1544"/> </section>
+<section id="sidebar">
+<h2>Sidebar（侧边栏）</h2>
+<hr/>
+  侧边栏专为系列页面设计，旨在帮助您增强产品浏览体验并提升用户体验。 <br/>
+  您可以使用系列侧边栏来显示：
+  <ul>
+<li> 热门产品</li>
+<li><a href="#filters_dynamic"><strong>产品筛选器</strong></a></li>
+<li>分类</li>
+<li>促销横幅</li>
+<li>图片横幅</li>
+<li>自定义静态文本子块 </li>
+</ul>
+  这使您能够在系列产品旁边添加实用的内容和筛选选项。 <br/>
+<strong>要管理侧边栏布局和位置，请前往 Collection page（系列页面）区块并向下滚动至“Sidebar &amp; Filters（侧边栏与筛选器）”。</strong> 在那里，您可以轻松控制侧边栏在系列页面上的显示方式。 <br/>
+<br/>
+<p>Avone 共有 9 个可添加到侧边栏的子块，如下所示。您可以通过拖放来排列子块的位置，并点击每个子块以管理子块内容 </p>
+<p> <img alt="Avone collection page sidebar blocks" class="lazyload" height="516" src="https://www.adornthemes.com/documentation/avone/images/collection-page-2.webp" width="945"/></p>
+</section>
+<section id="filters_dynamic">
+<h2>Dynamic Filters（动态筛选）</h2>
+<hr/>
+<p>Online Store 2.0 主题支持 Dynamic filters（动态筛选）。启用系列筛选后，筛选选项会显示在<strong>系列页面和搜索结果页面</strong>上。<br/>
+    客户可以根据供货情况、产品类型、产品品牌/供应商以及多属性选项（颜色、尺寸、高度等）筛选产品，以找到最感兴趣的产品。</p>
+<p>使用动态筛选时，您无需经历繁琐且耗时的筛选器设置过程。 </p>
+<p>要在您的商店中<strong>启用产品筛选器</strong>，请按照以下步骤操作</p>
+<table>
+<tbody>
+<tr>
+<td valign="top"><ol>
+<li>在您的 Shopify 后台中，安装 <a href="https://apps.shopify.com/search-and-discovery" rel="noopener" target="_blank"><strong>Search &amp; Discovery</strong></a> 应用</li>
+<li> 点击 <strong>Search &amp; Discovery</strong> 应用 → 点击 <strong>Filters（筛选器）</strong></li>
+<li>点击 <strong>Add filter（添加筛选器）</strong> 按钮。 </li>
+<li>点击 <strong>Select source（选择来源） </strong>（您可以选择颜色、尺寸、品牌等），然后点击保存。</li>
+<li>要添加更多筛选器，请再次点击 Add filter（添加筛选器）并重复相同步骤。 </li>
+<li>👉 逐个添加每个筛选器，直到创建完所有需要的筛选器。</li>
+</ol></td>
+<td><p><img alt="Shopify Search &amp; Discovery app: add a product filter" class="border" height="877" src="https://www.adornthemes.com/documentation/avone/images/collection-page-4.webp" width="1215"/></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>您可以通过 4 种样式来显示产品筛选器：显示在 <a href="#" rel="noopener" target="_blank">左侧边栏（Left Sidebar）</a>、<a href="#" rel="noopener" target="_blank">右侧边栏（Right Sidebar）</a>、<a href="#" rel="noopener" target="_blank">水平栏（Horizontal）</a>、<a href="#" rel="noopener" target="_blank"> 左侧抽屉（Left Drawer）</a> </p>
+<code>From theme editor(Edit theme) –&gt; Open the drop-down menu at the top of the page –&gt; Collections  –&gt; Default collection</code>
+<p>点击 <strong> Collection Pages（系列页面） </strong> 区块 → 点击 <strong>"Add block（添加子块）"</strong> → 添加 <strong>Dynamic filters（动态筛选）</strong> </p>
+<p>点击 <strong>Dynamic filters（动态筛选）</strong> 子块，您将在右侧边栏看到产品<strong>筛选选项</strong>。
+  </p><div></div>
+<p></p>
+<p> <img alt="Avone dynamic filters in the collection page sidebar" class="lazyload" height="822" src="https://www.adornthemes.com/documentation/avone/images/collection-page-3.webp" width="1649"/></p>
+</section>
+<section id="filters_by_tags">
+<h2>按产品标签筛选（Filters by Product Tags）</h2>
+<hr/>
+<p><a class="btn-watch" href="https://www.youtube.com/watch?v=O1q8m3sik2U&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=12" rel="noopener" target="_blank" title="Watch Video">观看视频</a></p>
+<br/>
+<p>产品筛选是使用 Shopify 标签构建的。 <strong>标签区分大小写</strong>。因此，如果您在侧边栏中输入了小写字母的标签，也请为产品分配相同的小写标签。 <br/>
+    在您的商店中，您可以在系列页面左侧边栏的顶部看到产品筛选（<strong>作为产品筛选器</strong>） </p>
+<p>使用基于标签的筛选器，您可以为产品设置<strong>无限数量的筛选器</strong>。</p>
+<p><strong>步骤 1：</strong></p>
+<code>From Theme editor(Edit theme)→ Scroll down to "<strong>Custom Colors</strong>" section</code>
+<p>添加所有要用于产品筛选的自定义颜色，例如 Sage、Olive Green、Camel 等。</p>
+<p><strong>步骤 2：</strong></p>
+<code>From Theme editor(Edit theme) –&gt; Open the drop-down menu at the top of the page –&gt; Collections  –&gt; Default collection</code>
+<p>从侧边栏点击 Collection page（系列页面）</p>
+<h3>按照以下步骤设置<strong>颜色 </strong>筛选器</h3>
+<ol class="steps">
+<li>点击 <strong>"Add block（添加子块）"</strong> → 添加 "Filter By Colors" <br/>
+<br/>
+<img alt="Avone theme editor: add a Filter by colors block" class="lazyload" height="290" src="https://www.adornthemes.com/documentation/avone/images/color-step.jpg" width="257"/></li>
+<li>
+<p>添加筛选器区块标题和筛选标签。从下拉菜单中选择色板尺寸（Swatch Size）和色板样式（Swatch Style）。</p>
+<p> <img alt="Avone color filter tags and custom colors settings" class="lazyload" height="756" src="https://www.adornthemes.com/documentation/avone/images/color.jpg" width="828"/></p>
+</li>
+<li> <code>From your store admin → Click "Products" → Click any product → Scroll down to "Tags" block.</code>
+<p>在 Tags（标签）部分，开始添加您在侧边栏文本子块中输入的相同标签。（您只需分配与产品相关的标签。每个产品的标签各不相同。）</p>
+<img alt="Shopify product tags used for the Avone color filter" class="lazyload" height="252" src="https://www.adornthemes.com/documentation/avone/images/color-tags.jpg" width="276"/><br/>
+<p> <img alt="Avone color filter: sidebar tags, product tags and result" class="lazyload" height="705" src="https://www.adornthemes.com/documentation/avone/images/product-filter.jpg" width="1032"/></p>
+</li>
+</ol>
+<h3>按照以下步骤添加其他类型的<strong>尺寸、价格、品牌、材质等 </strong>筛选器</h3>
+<ol class="steps">
+<li>点击 <strong>"Add block（添加子块）"</strong> → 添加 "Filter By" </li>
+<li>
+<p>添加筛选器标题和筛选标签</p>
+<p> <img alt="Avone filter by title and filter tags for size" class="lazyload" height="303" src="https://www.adornthemes.com/documentation/avone/images/size.jpg" width="258"/></p>
+</li>
+<li> <code>From your store admin → Click "Products" → Click any product → Scroll down to "Tags" block.</code>
+<p>在 Tags（标签）部分，开始添加您在侧边栏文本子块中输入的相同标签。（您只需分配与产品相关的标签。每个产品的标签各不相同。）</p>
+<p> <img alt="Shopify product tags for size, color and price filters" class="lazyload" height="230" src="https://www.adornthemes.com/documentation/avone/images/tags.jpg" width="281"/></p>
+</li>
+</ol>
+<p> <img alt="Avone size filter: sidebar tags, product tags and result" class="lazyload" height="834" src="https://www.adornthemes.com/documentation/avone/images/size-filter.jpg" width="1200"/></p>
+</section>
+<section id="product_page">
+<h2>产品页面（Product Page）</h2>
+<hr/>
+<strong> 完全由您自主创建和自定义理想的产品页面布局。</strong>
+<p></p>
+<p> 在 Avone 6.0 版本中，产品页面现已支持<strong>子块嵌套子块，让您在设计上拥有更大的灵活性和控制权。</strong> <br/>
+    您可以轻松向产品页面添加不同的子块，并使用拖放功能按需重新排列它们。 <br/>
+<br/>
+    以下列出了您可以在产品页面上交互和自定义的主要区块：
+  </p><ul>
+<li><strong>Product page（产品页面）</strong> – 媒体图库样式、吸顶购物车、产品导航和布局设置。</li>
+<li><strong>Quick order list（快速订购列表）</strong>：允许客户快速添加多个数量</li>
+<li><a href="https://www.adornthemes.com/knowledge-base/upsell-bundled-products/" rel="noopener" target="_blank"><strong>Upsell bundle products（追加销售捆绑产品）</strong>：推广互补或捆绑商品</a></li>
+<li><a href="#product_tabs"><strong>Description tabs（描述选项卡） </strong>：将产品详情整理到选项卡中（例如，描述、评价、尺码指南）</a></li>
+<li><a href="#product_related"><strong>Related Products（相关产品）</strong>：显示来自同一系列或分类的产品</a></li>
+<li><a href="#product_recommanded"><strong>Recommended Products（推荐产品）</strong>：显示个性化产品建议</a></li>
+<li><a href="#product_recently_viewd"><strong>Recently Viewed（最近浏览）</strong>：帮助客户重新查看之前浏览过的商品</a></li>
+</ul>
+<p><strong>步骤 1：</strong></p>
+<code> In the theme editor(Edit theme)→   Select "Products → Default product" from top dropdown menu→  Locate "Product page"</code> <br/>
+<p><img alt="Avone product page settings: gallery, navigation and sticky cart" class="border" height="832" src="https://www.adornthemes.com/documentation/avone/images/product-page-1.webp" width="1274"/></p>
+<br/>
+<p>点击<strong> Add block（添加子块）</strong> 以添加新子块。 <br/>
+    要编辑现有子块，只需点击您想要修改的子块即可。<br/>
+    您还可以通过拖放子块来按需重新排列它们。</p>
+<p>所有子块均易于使用，凡是需要额外指导的地方，相应子块内都会直接提供共享指南链接，方便快速访问。</p>
+<br/>
+<p><img alt="Avone theme editor: blocks available on the product page" class="border" height="937" src="https://www.adornthemes.com/documentation/avone/images/product-1.webp" width="1248"/></p>
+<br/>
+<strong>
+<h3>👉重要链接</h3>
+</strong>
+<ul class="links">
+<li><a href="https://www.adornthemes.com/knowledge-base/add-product-colors-using-category-metafields/" rel="noopener" target="_blank"> 显示颜色色板</a></li>
+<li><a href="https://www.adornthemes.com/knowledge-base/how-to-display-color-variant-media-gallery/" rel="noopener" target="_blank"> 显示多属性图片库</a></li>
+<li><a href="https://www.adornthemes.com/knowledge-base/how-to-add-different-size-chart-for-each-product/" rel="noopener" target="_blank"> 显示尺码表</a></li>
+<li><a href="https://www.adornthemes.com/knowledge-base/how-to-add-product-countdown-shopify/" rel="noopener" target="_blank"> 显示倒计时</a></li>
+<li><a href="#product_preorder">产品预订</a></li>
+<li><a href="#product_variant">产品色板</a></li>
+</ul>
+</section>
+<section id="product_variant">
+<h2>产品色板</h2>
+<hr/>
+<p><a class="btn-watch" href="https://www.youtube.com/watch?v=x16WRIvNEpo&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=14" rel="noopener" target="_blank">观看视频   </a> </p>
+<br/>
+<p>我们建议您阅读并熟悉 <a href="https://help.shopify.com/manual/products/variants" rel="noopener" target="_blank"><strong>Shopify Variants（Shopify 多属性）</strong></a>。该文档编写得非常清晰，
+    易于理解。 </p>
+<p><strong>有多种样式可用于显示产品色板</strong></p>
+<ul>
+<li>颜色色板</li>
+<li>图片色板（颜色图片）</li>
+<li>标签色板（仅显示颜色名称） </li>
+<li>带颜色的标签（显示颜色和名称） </li>
+<li>下拉菜单样式</li>
+</ul>
+<p><img alt="Avone theme settings: product swatches and variant picker" class="border" height="790" src="https://www.adornthemes.com/documentation/avone/images/product-page-2.webp" width="1464"/></p>
+<p><img alt="Avone product variant picker styles" class="border" height="733" src="https://www.adornthemes.com/documentation/avone/images/product-page-3.webp" width="1350"/></p>
+<strong>第 1 步： </strong> <br/>
+<br/>
+<code>From your shopify store admin→ Click <strong>Products</strong> → Select any product you want to edit →</code>
+<p> 现在向下滚动到 <strong>Variants（多属性）</strong> 框并点击 <strong> + Add options（+ 添加选项）</strong> </p>
+<p> <img alt="Shopify admin: add size and color product variants" class="lazyload" height="931" src="https://www.adornthemes.com/documentation/avone/images/add-variant-1.jpg" width="628"/></p>
+<p><strong>第 2 步（可选）： </strong></p>
+<p>当您选择 <strong>Color Swatch（颜色色板）</strong> 样式来显示产品色板，且产品有 2 种颜色需要作为产品色板显示时，请从以下位置添加颜色图片： <strong>Custom Color Sections（自定义颜色区块）</strong>。</p>
+<code>From Theme editor(Edit theme)→ Scroll down to <strong>Custom Colors</strong> section → Add Color</code>
+<p></p>
+<div class="warning message">颜色名称与多属性名称必须一致</div>
+<p><img alt="Avone custom colors: add an image swatch for each variant" class="lazyload" height="726" src="https://www.adornthemes.com/documentation/avone/images/image-swatch.jpg" width="637"/> </p>
+</section>
+<section id="product_preorder">
+<h2>产品预订</h2>
+<hr/>
+<p> 产品预订功能允许您在商店中的产品缺货时仍可继续销售商品。</p>
+<p><strong>第 1 步：</strong></p>
+<p> 在您的 Shopify 后台中，点击 <strong>Products（产品）</strong> 并选择您要设置为预订的产品 </p>
+<p>选择“<strong>Continue selling when out of stock（缺货时继续销售）</strong>”并点击保存</p>
+<p><strong>第 2 步：</strong></p>
+<code>From your Shopify admin → Click <strong>Settings</strong> → Payments.</code>
+<p></p>
+<p>找到 <strong>Payment capture（收款方式）</strong> 点击 <strong>Manage（管理）</strong> 按钮 → 选择“<strong>Manually capture payment for orders.（手动收取订单款项。）</strong>”并点击保存。</p>
+<p><img alt="Shopify payment authorization: manually capture payment for pre-orders" class="lazyload" height="285" src="https://www.adornthemes.com/documentation/avone/images/pre-order.jpg" width="1065"/></p>
+</section>
+<section id="product_tabs">
+<h2>产品选项卡</h2>
+<hr/>
+<code>From theme editor(Edit theme) –&gt; Open the drop-down menu at the top of the page –&gt; Products  –&gt; Default product  –&gt;  Click <strong>Description tabs</strong></code>
+<p></p>
+<table>
+<tbody><tr>
+<td valign="top"><ul class="steps">
+<li>
+<p><strong> 描述： </strong> 为每个产品显示不同的数据</p>
+</li>
+<li>
+<p><strong> 评价： </strong> 显示产品评价</p>
+</li>
+<li>
+<p><strong> 尺码表： </strong> 为所有产品显示全局尺码表、为每个产品显示不同的尺码表，<br/>
+              或按产品类型或供应商显示。 <a href="https://www.adornthemes.com/knowledge-base/how-to-add-different-size-chart-for-each-product/" rel="noopener" target="_blank"> <u>如何为产品添加尺码表？</u></a></p>
+</li>
+<li>
+<p><strong>规格选项卡： </strong> 显示 <a href="https://www.adornthemes.com/knowledge-base/how-to-display-product-specification-tab-on-product-page/" rel="noopener" target="_blank"><strong><u>特定于产品的</u></strong></a> 技术详细信息，例如：材质、尺寸、重量、保修、护理说明。 </p>
+</li>
+<li><strong> 附加选项卡： </strong> 为每个产品显示相同或不同的数据。<br/>
+            要为每个产品显示不同的数据： <br/>
+<ol>
+<li> 创建一个元字段， </li>
+<li> 在每个产品中添加内容， </li>
+<li> 从内容选项卡使用动态源（Dynamic Source）进行连接。</li>
+<p></p>
+</ol>
+<p></p>
+</li>
+</ul></td>
+<td width="20"></td>
+<td valign="top"><p> <img alt="Avone product description tabs settings" class="lazyload" height="868" src="https://www.adornthemes.com/documentation/avone/images/product-tab.webp" width="1604"/></p></td>
+</tr>
+</tbody></table>
+</section>
+<section id="product_related">
+<h2>Related Products（相关产品）</h2>
+<hr/>
+<code>From Theme editor(Edit theme) –&gt; Open the drop-down menu at the top of the page –&gt; Products  –&gt; Default product</code>
+<p></p>
+<p>点击左侧边栏中的 <strong>Related products（相关产品）</strong> 区块</p>
+<p> <img alt="Avone related products section settings" class="lazyload" height="713" src="https://www.adornthemes.com/documentation/avone/images/product-related.jpg" width="286"/></p>
+</section>
+<section id="product_recommanded">
+<h2>Recommended Products（推荐产品）</h2>
+<hr/>
+<code>From Theme editor(Edit theme) –&gt; Open the drop-down menu at the top of the page –&gt; Products  –&gt; Default product</code>
+<p></p>
+<p>点击左侧边栏中的 <strong>Recommended Products（推荐产品） </strong> 区块</p>
+<p> <img alt="Avone recommended products section settings" class="lazyload" height="700" src="https://www.adornthemes.com/documentation/avone/images/recommanded-product.jpg" width="291"/></p>
+</section>
+<section id="product_recently_viewd">
+<h2>Recently Viewed Products（最近浏览的产品）</h2>
+<hr/>
+<code>From Theme editor(Edit theme) –&gt; Click Edit theme button –&gt; Open the drop-down menu at the top of the page –&gt; Products  –&gt; Default product</code>
+<p>点击左侧边栏中的 <strong>Recently Viewed Products（最近浏览的产品）</strong> 区块</p>
+<p> <img alt="Avone recently viewed products section settings" class="lazyload" height="698" src="https://www.adornthemes.com/documentation/avone/images/recently-viewed.jpg" width="289"/></p>
+</section>
+<section id="page_setup">
+<h2>页面设置</h2>
+<hr/>
+<p> <a href="https://help.shopify.com/en/manual/online-store/themes/theme-structure/pages#add-new-page" rel="noopener" target="_blank"><strong>了解如何创建页面？</strong></a> </p>
+<p>我们使用区块创建了以下预设模板。模板始终来自已发布的主题。<br/>
+    在使用 Avone 主题并创建页面时，您需要暂时发布 Avone 主题才能选择 Avone 主题模板。 </p>
+<p class="warning message">必须发布主题才能选择主题模板</p>
+<ul>
+<li>contact, contact2</li>
+<li>about, about2</li>
+<li>faq, faq2, faq3</li>
+<li>wishlist</li>
+<li>lookbook</li>
+<li>brands</li>
+<li>store-locators</li>
+<li>store-locations</li>
+</ul>
+<p><img alt="Shopify admin: add a page and select a page template" class="border" height="465" src="https://www.adornthemes.com/documentation/avone/images/pages.jpg" width="841"/></p>
+</section>
+<section id="contact">
+<h2>联系页面</h2>
+<hr/>
+<a class="btn-watch" href="https://www.youtube.com/watch?v=WLw8cNBR5Aw&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=5&amp;t=38s" rel="noopener" target="_blank">观看视频</a><br/>
+<br/>
+<code>From your store admin → <a href="https://www.shopify.com/admin/pages/new" rel="noopener" target="_blank">Click Online Store→ Pages→ Click <strong>Add page:</strong></a> </code>
+<p><img alt="Shopify admin: create a Contact Us page with the page.contact template" class="border" height="465" src="https://www.adornthemes.com/documentation/avone/images/contact-1.jpg" width="841"/></p>
+<p>从 Contact page（联系页面）区块添加联系页面详细信息</p>
+<p><code>In the theme editor → Select <strong>Contact Page from top dropdown menu</strong></code></p>
+<p><img alt="Avone theme editor: select the contact page template" class="border" height="433" src="https://www.adornthemes.com/documentation/avone/images/contact-2.jpg" width="771"/></p>
+<p>点击 <strong>Contact Page（联系页面）</strong> 区块，并在边栏中自定义外观。</p>
+<p><b>要添加/编辑联系表单字段，请遵循以下指南：</b></p>
+<a href="https://shopify.dev/tutorials/customize-theme-add-fields-to-your-contact-form" rel="noopener" target="_blank">向 Liquid 联系表单添加字段</a> </section>
+<section id="about">
+<h2>关于页面</h2>
+<hr/>
+<a class="btn-watch" href="https://www.youtube.com/watch?v=cMQsmWXSj-0&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=5" rel="noopener" target="_blank">观看视频</a><br/>
+<br/>
+<p> <strong>第 1 步： </strong></p>
+<code>From your store admin → <a href="https://www.shopify.com/admin/pages/new" rel="noopener" target="_blank">Click Online Store→ Pages→ Click <strong>Add page:</strong></a> </code>
+<p> 设置页面标题并选择主题模板 <strong>about</strong> 并保存</p>
+<p> <strong>第 2 步： </strong></p>
+<code>In the theme editor → Select <strong>About Page from top dropdown menu</strong></code>
+<p>从 Page（页面）区块设置页面横幅，或添加/编辑/移除/隐藏子块或区块</p>
+</section>
+<section id="FAQs">
+<h2>常见问题页面</h2>
+<hr/>
+<a class="btn-watch" href="https://www.youtube.com/watch?v=GOTY5Zdtel0&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=6" rel="noopener" target="_blank">观看视频</a><br/>
+<br/>
+<p> <strong>第 1 步： </strong></p>
+<code>From your store admin → <a href="https://www.shopify.com/admin/pages/new" rel="noopener" target="_blank">Click Online Store→ Pages→ Click <strong>Add page:</strong></a> </code>
+<p> 设置页面标题并选择主题模板 <strong>faq</strong> 并保存</p>
+<p> <strong>第 2 步： </strong></p>
+<code>In the theme editor → Select <strong>FAQ Page from top dropdown menu</strong></code>
+<p>从 Page（页面）区块设置页面横幅，并添加/编辑/移除/隐藏子块或区块</p>
+</section>
+<section id="wishlist">
+<h2>愿望清单页面</h2>
+<hr/>
+<a class="btn-watch" href="https://www.youtube.com/watch?v=oUCjGF02rqQ&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=7" rel="noopener" target="_blank">观看视频</a><br/>
+<br/>
+<p> <strong>第 1 步： </strong></p>
+<code>From your store admin → <a href="https://www.shopify.com/admin/pages/new" rel="noopener" target="_blank">Click Online Store→ Pages→ Click <strong>Add page:</strong></a> </code>
+<p> 设置页面标题并选择主题模板 <strong>wishlist</strong> 并保存</p>
+<p> <strong>第 2 步： </strong></p>
+<code>In the theme editor → Theme Settings → General</code>
+<p> 请确保<strong> “Enable WishList（启用愿望清单）”</strong> 选项已启用，并 <strong>Select WishList page（选择愿望清单页面）。</strong></p>
+</section>
+<section id="lookbook">
+<h2>造型集页面</h2>
+<hr/>
+<a class="btn-watch hide" href="https://www.youtube.com/watch?v=aR1Rl6stpMI&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=9" rel="noopener" target="_blank">观看视频</a><br/>
+<p>Lookbook Photo Gallery（造型集图片库）是一个强大的营销工具，也是以不同风格展示产品的全新方式。您可以在图片上添加可购买标签或链接产品，让顾客直接从图库中选购。这为您的顾客创建了美观的购物热点，方便他们查看更多精选产品详情并直接将其添加到购物车</p>
+<p> <strong>第 1 步： </strong></p>
+<code>From your store admin → <a href="https://www.shopify.com/admin/pages/new" rel="noopener" target="_blank">Click Online Store→ Pages→ Click <strong>Add page:</strong></a> </code>
+<p> 设置页面标题并选择主题模板 <strong>lookbook</strong> 并保存</p>
+<p> <strong>第 2 步： </strong></p>
+<p>从以下位置添加造型集图片：</p>
+<code>In the theme editor → Select <strong>Lookbook Page from top dropdown menu</strong></code>
+<p>从 Page（页面）区块设置页面横幅，并添加/编辑/移除/隐藏子块或区块</p>
+</section>
+<section id="blog">
+<h2>博客页面</h2>
+<hr/>
+<br/>
+<a class="btn-watch" href="https://www.youtube.com/watch?v=t3Ufscfgvog&amp;list=PLMxCmXo1JExPJbRCHM1y8sjX74prwO2n-&amp;index=8" rel="noopener" target="_blank">观看视频</a><br/>
+<br/>
+<p><strong>第 1 步：</strong></p>
+<p> <a href="https://help.shopify.com/en/manual/online-store/blogs/writing-blogs" rel="noopener" style="text-decoration:underline" target="_blank">如何创建博客并撰写文章？</a></p>
+<p><strong>第 2 步：</strong></p>
+<code>In the theme editor → Select <strong>Blogs → Default blog</strong> (from top dropdown menu)</code>
+<p>在 Blog Pages（博客页面）区块中，添加侧边栏子块、设置页面横幅、设置页面布局并管理页面元素设计 </p>
+</section>
+<section id="theme_modal">
+<h2>主题弹窗</h2>
+<hr/>
+<code>In the theme editor → scroll down to Overlay Group ( right below footer group)</code><br/>
+<p><strong>Overlay Group（叠加层组）区块中的所有设置和选项都非常直观，易于理解。</strong></p>
+  您可以从 Overlay Group（叠加层组）区块管理以下功能：
+  <ul>
+<li><a href="#exit_popup"><strong>Exit Popup（退出弹窗）</strong></a> – 当顾客即将离开您的网站时显示弹窗。</li>
+<li><a href="#newsletter_popup"><strong>Newsletter Popup（新闻通讯弹窗）</strong></a> – 显示订阅表单以收集顾客电子邮件。</li>
+<li><a href="#product_notification"><strong>Product Notification Popup（产品通知弹窗）</strong> </a>– 显示最近购买或浏览的产品通知以建立信任。</li>
+<li><a href="#quickview_popup"><strong>Quick view Popup（快速查看弹窗）</strong></a> – 启用固定工具栏，以在移动设备上提供更好的导航体验。</li>
+<li><a href="#mobile_toolbar"><strong>Mobile Toolbar（移动端工具栏）</strong></a> – 启用固定工具栏，以在移动设备上提供更好的导航体验。</li>
+</ul>
+<p>此区块可帮助您控制整个商店中的促销和交互式弹窗。</p>
+</section>
+<section id="exit_popup">
+<h2>Exit Popup（退出弹窗）</h2>
+<hr/>
+<code>In the theme editor → scroll down to Overlay Group → Click <strong> Exit popup</strong> section</code><br/>
+<br/>
+<p>当访客即将离开您的商店时，会显示退出弹窗。</p>
+<p>🎯 退出弹窗的用途</p>
+<ul data-end="542" data-start="383">
+<li> 提供 <strong data-end="412" data-start="393">折扣优惠券</strong> （例如 9 折优惠） </li>
+<li data-end="463" data-start="429"> 鼓励 <strong data-end="463" data-start="441">订阅新闻通讯</strong> </li>
+<li data-end="508" data-start="464"> 提醒顾客购物车中的商品 </li>
+<li data-end="542" data-start="509"> 推广特别促销或优惠 </li>
+</ul>
+<p><img alt="Avone exit popup with handpicked products" class="border" height="500" src="https://www.adornthemes.com/documentation/avone/images/exit-pop-1.webp" width="869"/></p>
+<p><img alt="Avone exit popup with discount code and recommended products" class="border" height="598" src="https://www.adornthemes.com/documentation/avone/images/exit-pop-2.webp" width="862"/></p>
+</section>
+<section id="newsletter_popup">
+<h2>Newsletter Popup（新闻通讯弹窗）</h2>
+<hr/>
+<code>In the theme editor → scroll down to Overlay Group → Click <strong> Newsletter popup</strong> section</code><br/>
+<br/>
+<p> 新闻通讯弹窗用于收集顾客电子邮件地址并扩大您的订阅者列表。 <br/>
+    它通过提供折扣、特别优惠或独家更新等激励措施，帮助将商店访客转化为潜在客户。 </p>
+<p>通过获取电子邮件，您可以发送促销活动、产品更新和公告，以提高顾客参与度并促进销售。</p>
+<div class="dispaly-table">
+<div class="dispaly-table-cell">
+<p>新闻通讯弹窗预览</p>
+<p><img alt="Avone newsletter popup designs" class="border" height="395" src="https://www.adornthemes.com/documentation/avone/images/newsletter-preview.jpg" width="967"/></p>
+</div>
+</div>
+</section>
+<section id="product_notification">
+<h2>Product Notification（产品通知）</h2>
+<hr/>
+<code>In the theme editor → scroll down to Overlay Group → Click <strong> Products notification</strong> section</code>
+<p>商店中会出现一个小弹窗，用于向访客通知产品动态，例如近期购买、库存不足、新品上架， <br/>
+    或补货商品。它有助于营造紧迫感、建立信任并鼓励更快做出购买决策。</p>
+<p><img alt="Avone product notification popup settings" class="lazyload" height="662" src="https://www.adornthemes.com/documentation/avone/images/product-notification.jpg" width="601"/></p>
+</section>
+<section id="quickview_popup">
+<h2>Quickview Popup（快速查看弹窗）</h2>
+<hr/>
+<code> In the theme editor →   Click "Theme settings"  →  Locate "Quickview</code> <br/>
+<p>当用户点击产品网格上的“Quick View（快速查看）”按钮时，会显示快速查看弹窗。<br/>
+    该弹窗不会将用户带到完整的产品页面，而是立即显示关键产品信息，从而提供更快捷的购物体验。</p>
+<br/>
+<div class="dispaly-table">
+<div class="dispaly-table-cell">
+<p><img alt="Avone quickview popup and its settings" class="border" height="666" src="https://www.adornthemes.com/documentation/avone/images/quickview.webp" width="1200"/></p>
+</div>
+</div>
+</section>
+<section id="mobile_toolbar">
+<h2>Mobile Toolbar（移动端工具栏）</h2>
+<hr/>
+<code>In the theme editor → scroll down to Overlay Group → Click <strong> Mobile toolbar</strong> section</code>
+<p>移动端工具栏是当顾客使用手机浏览时，显示在 Shopify 商店底部的固定导航菜单。 <br/>
+    它通过将首页、商店、搜索、购物车、账户等重要链接始终保持在触手可及的位置，使导航更加便捷。</p>
+<div class="dispaly-table">
+<div class="dispaly-table-cell">
+<p><img alt="Avone mobile toolbar with home, menu, search, account and cart" class="border" height="799" src="https://www.adornthemes.com/documentation/avone/images/mobile-toolbar.webp" width="342"/></p>
+</div>
+</div>
+</section>
+<section id="translations">
+<h2>翻译</h2>
+<hr/>
+<code>From your store admin → Click <strong>Online Store</strong> → <strong>Locate Theme</strong> you want to edit  and click on <strong>Edit defaul theme content</strong> </code>
+<p>在主题列表中，点击您正在使用的主题旁边的三点按钮。点击 <strong>Edit theme default content.（编辑主题默认内容。）</strong> </p>
+<p>这是一种快速更改常用文本的方式，您也可以使用其他语言</p>
+</section>
+<section id="credit">
+<h2>致谢</h2>
+<hr/>
+<ol>
+<li><a href="https://jquery.com/" rel="noopener" target="_blank">jQuery Library</a></li>
+<li>Google Maps</li>
+<li><a href="https://kenwheeler.github.io/slick/" rel="noopener" target="_blank">Slick Carousel</a></li>
+<li><a href="https://masonry.desandro.com/" rel="noopener" target="_blank">Masonry</a></li>
+</ol>
+<h4>图片</h4>
+<ol>
+<li><a href="https://Pixabay.com/" rel="noopener" target="_blank">Pixabay</a></li>
+<li><a href="https://www.freepik.com/" rel="noopener" target="_blank">freepik</a></li>
+<li><a href="https://www.123rf.com/" rel="noopener" target="_blank">123RF</a></li>
+</ol>
+<p class="info"><strong>注意：</strong> 所有图片仅用于演示目的。它们不属于主题的一部分，也不包含在最终购买的文件中。</p>
+</section>
+<section id="themesupport">
+<h2>主题支持</h2>
+<hr/>
+  我们已尽最大努力使主题文档尽可能清晰。但是，如果您对我们的主题有任何问题，或对主题或文档有任何建议， <br/>
+  请随时前往以下地址提交工单： <a href="https://www.adornthemes.com/support/" rel="noopener" target="_blank"><strong>www.adornthemes.com/support</strong></a>。我们很乐意为您提供帮助！ <br/>
+<br/>
+  我们还建议您阅读我们的 <a href="https://www.adornthemes.com/knowledge-base/whats-included-with-my-theme-support/" rel="noopener" target="_blank"><b>item support（项目支持）</b></a> 页面并访问我们的 <a href="https://www.adornthemes.com/knowledge-base/" rel="noopener" target="_blank"><b>theme knowledgebase（主题知识库）</b></a>
+<p></p>
+</section>
+</section></div>
+<script id="i18n-data" type="application/json">{"title": {"zh": "Avone Shopify 主题文档与配置指南 (v6.0) | AdornThemes", "en": "Avone Shopify Theme Documentation & Setup Guide (v6.0) | AdornThemes"}, "support": {"zh": "创建支持工单", "en": "Create a support ticket"}, "sidebar": {"zh": ["欢迎使用", "主题安装", "- 安装主题", "- 推荐应用", "更新日志（发布说明）", "基础配置", "- 启用客户账户", "- 运费设置", "- 货币设置", "导航设置", "- 创建新菜单", "- 单个链接", "- 下拉菜单", "- 简洁大型下拉菜单", "- 商品大型下拉菜单", "- 顶部图片分栏大型下拉菜单", "- 图文链接大型下拉菜单", "- 高级大型下拉菜单", "- 系列大型下拉菜单", "- 菜单标签", "页眉（Header）", "页脚（Footer）", "抽屉式购物车（Cart drawer）", "区块 + 子块（Sections + Blocks）", "主题设置", "- 布局（Layout）", "- 常规（General）", "- 排版与颜色", "- 按钮", "- 导航样式", "- 搜索", "- 商品网格", "- 商品色板", "- 尺码表", "- 货币与语言", "- 动画效果", "- 年龄验证", "- 社交媒体", "- 结账", "系列页面", "- 系列横幅", "- 面包屑导航", "- 子系列", "- 系列页面", "- 页面侧边栏", "- 动态筛选（Dynamic filters）", "- 按商品标签筛选", "商品页面", "页面设置", "- 联系我们", "- 关于我们", "- 常见问题（FAQs）", "- 心愿单", "- 穿搭画册（Lookbook）", "- 博客", "Create custom page", "主题弹窗/抽屉", "- 退出弹窗", "- 订阅弹窗", "- 商品通知弹窗", "- 快速查看弹窗", "- 移动端工具栏", "语言翻译", "致谢", "主题支持"], "en": ["Welcome", "Theme installation", " - Install theme", "- Recommended apps", " Changelog (Release notes)", "Basic configuration", "- Enable customer accounts ", "- Shipping rates", "- Currency setting", "Navigation setup", "- Create new menu", "- Single link", "- Dropdown menu", "- Megamenu simple", "- Megamenu products", "- Megamenu top image columns", "- Megamenu Links with Image", "- Megamenu advanced", "- Megamenu collections", "- Menu labels ", "Header", "Footer", "Cart drawer", "Sections + Blocks ", "Themes settings", "- Layout", "- General", "- Typography and colors", "- Buttons", "- Navigation", "- Search", "- Products grid", "- Product swatches", "- Size chart", "- Currency & Language", "- Animation", "- Age verification", "- Social media", "- Checkout", "Collection page", "- Collection banner", "- Breadcrumb", "- Sub collections", "- Collection page", "- Page sidebar", "- Dynamic filters", "- Filters by product tags", "Product page", "Page setup", "- Contact", "- About", "- FAQs", "- Wishlist", "- Lookbook", "- Blog", "Create custom page", "Theme modal/Drawer", "- Exit popup", "- Newsletter popup", "- Products notification popup", "- Quickview popup", "- Mobile toolbar", "Translations", "Credit", "Theme support"]}, "content": {"zh": ["Avone 6.0 Shopify 主题文档", "查看演示", "视频教程", "立即购买", " 👉", " 点击此处查看 5.x 及更早版本的文档。", "感谢您的购买！", "\n  在本文档中，我们主要介绍了需要分步指导的区块和设置。 ", "\n  基础且一目了然的设置仅作简要列出，您可以直接在相应的区块中轻松理解。 ", "\n  如果本帮助文件中未涵盖您的问题、您需要进一步说明，或遇到任何与主题相关的问题，", "\n  请随时创建一个", " 支持工单", " ——我们的支持团队将竭诚为您提供帮助。 ", "\n  衷心感谢您的支持！下方将为您提供安装和使用我们主题的详细说明。", "\n  祝好！😊 ", "为什么选择 Avone 主题？ ", "主题预览", " Avone 高级 Shopify 主题凭借多项显著优势脱颖而出。首先，其时尚现代的设计具有高度可定制性，让您能够打造与目标受众产生共鸣的独特品牌形象。 ", "用户友好的界面：", " Avone 高级 Shopify 主题的一大核心优势在于其用户友好的界面。不同技术水平的用户都能轻松上手，无需深入的编程知识即可实现所需更改。这种易用性让您可以将更多精力放在品牌建设上，而不必陷入繁琐的技术细节。", "免费主题安装：", "您可以申请", "免费主题安装服务", "。购买后，请创建一个", "支持工单", "，提供您的主题购买代码（Purchase Code），并申请主题安装。 ", "移动端优化： ", " 在当今移动优先的时代，Avone 确保您的商店在从桌面端到智能手机的所有设备上都能呈现出色效果，从而提升客户参与度与销售额。", "高性能与高速度：", " Avone 针对性能进行了深度优化，确保快速加载——这对于留住访客和提升整体用户满意度至关重要。", "定期更新与支持：", "Avone 主题的开发团队持续发布更新，不仅修复问题，还根据用户反馈不断推出新功能和改进。 ", "您将获得可靠的客户支持以及详尽的文档，帮助您快速解决任何问题。", "社区反馈：", "许多用户在论坛和评价中赞扬了 Avone 主题的灵活性与设计，这些真实好评为其卓越品质提供了有力保障。", "总而言之，Avone 高级 Shopify 主题集美观设计、性能优势、易用性、必备工具兼容性、完善的支持服务以及扩展潜力于一身——这些都是建立成功在线零售业务的关键要素，使其成为您的理想之选。 ", "还没有商店？ ", "不用担心！点击下方链接即可免费创建商店，前三个月仅需支付 $1。", "安装指南", "安装过程简单快捷。我们建议您阅读 ", "Shopify 官方手册", "，以全面了解主题自定义的各个方面。", "提示！", " 如果您不想花费时间自行安装主题和设置商店，欢迎联系我们获取付费商店搭建服务。 ", "您可以直接发送电子邮件至 ", "info@adornthemes.com", "。我们会尽快与您联系。 ", "还没有商店？", " 您可以发送电子邮件至 ", "info@adornthemes.com", "。 ", "\n          我们将为您创建一个不限试用期的开发商店（Development Store）。当商店准备上线时，您可以转移", "所有权", "。 ", "安装主题", "安装默认演示 – Home 1", "第 1 步：", " 从 ThemeForest 下载主题压缩包。 ", "https://themeforest.net/downloads", " [ 请确保您已登录 ThemeForest - https://themeforest.net/ ]", "第 2 步：", " 解压下载的压缩包中的所有文件，找到", " “avone-install-vx.x.x.zip”", " 文件。这是主题默认演示的 zip 文件，请将该文件安装到您的 Shopify 商店中。 ", "第 3 步：", " 登录您的 Shopify 商店，前往 Themes（主题）→ 点击 “Add theme（添加主题）” → 上传 zip 文件。 ", "点击此处", "第 4 步：", " 点击 ", "Publish（发布）", " 按钮以发布新主题", "安装预设首页皮肤", "第 1 步：", " 按照上述第 1 步至第 3 步操作", "第 2 步：", " 现在打开您从 themeforest.net 下载的 ", "\"Demo Preset  - 6.0\"", " 文件夹。", "只需复制预设模板文件夹中以下文件里的所有数据，然后粘贴到您商店主题中的同名文件里即可。 ", "index.json", "\n    settings_data.json", "\n    header-group.json ", "\n    footer-group.json", "请按照以下步骤完成操作。", "第 3 步：", "在 Preset（预设模板）文件夹中，您将看到所有可用皮肤的文件夹。打开您想要安装的皮肤文件夹。", "点击此处", "查看所有可用的首页皮肤/演示。", "在选定的皮肤文件夹中，您将看到上述四个文件 ", "第 4 步：", " 找到您刚刚上传的 Avone 主题。 ", "点击三点图标，然后点击 Edit Code（编辑代码）。", "第 5 步：", " 找到 ", "Templates（模板）", " 文件夹并打开 ", "index.json", " 文件。", "第 6 步：", " 选中并删除此文件中的所有数据，然后粘贴复制的预设模板数据（第 3 步中复制的 index.json 文件数据），并 ", "点击 Save（保存）", "。 ", "第 7 步：", " 找到 ", "Config（配置）", " 文件夹并打开 ", "settings_data.json", " 文件。", "第 8 步：", " 选中并删除此文件中的所有数据，然后粘贴复制的预设模板数据（第 3 步中复制的 settings_data.json 文件数据），并 ", "点击 Save（保存）", "。 ", "第 9 步： ", "对 ", "header-group.json 和 footer-group.json", " 文件执行相同操作。 ", "\n    前往您的商店文件，找到这两个文件，将它们现有的数据替换为预设模板文件夹中的数据（见第 3 步）并保存。", "第 10 步：", "默认情况下，您上传的主题处于未发布状态，您的商店当前启用的是另一个主题。在完成主题配置和设置后，您可以发布新主题。 ", "第 11 步：", " 点击 ", "Publish（发布）", " 按钮以发布新主题", "推荐应用", "Shopify Search & Discovery - 免费 ", "自定义您的商店搜索、筛选和产品推荐，从而提升产品相关性并促进销售。 ", "点击此处获取此应用", "Loox Product Review 应用 - 获取延长的 30 天免费试用 ", "带图片的产品评价能建立更多信任。 ", "要启用 Loox Product Review，请安装此应用： ", "点击此处获取此应用", "Omnisend：顶级邮件与短信营销 – 享 9 折优惠 ", "Omnisend 是一款全面的站内电商营销解决方案，涵盖从通过", "\n          弹窗和注册表单收集订阅者，到通过电子邮件和短信实现首单转化的全流程", "点击此处获取此应用", " Vitals: Reviews, Bundles, AI - 获取 40 天免费试用", "配备 AI Studio 的一体化营销应用：评价、捆绑销售、追加销售、页面与视频生成器", "点击此处获取此应用", "Appstle Subscriptions 应用 - 免费安装，提供免费试用。 ", "Appstle 提供 Shopify 上最强大且可高度定制的订阅功能", "点击此处获取此应用及优惠", "Parcel Panel Order Tracking - 提供免费套餐及试用。", "通过品牌化的售后物流追踪体验提升客户满意度并促进销售。", "点击此处获取此应用", "PageFly Landing Page Builder - 免费安装", "无需编写代码即可打造精美的网页，提供更高级的自定义功能以转化访客。 ", "\n            PageFly 适合各类用户，从初次开店的店主到快速成长的商家以及专业代理机构均适用。 ", "点击此处获取此应用", "UpPromote Affiliate & Referral - 14 天免费试用", "功能完善、简单易用的推荐与联盟营销应用，深受顶级品牌和专家信赖，助力提升营收。 ", "\n            探索 UpPromote 强大的网红营销与推荐计划，通过真实口碑赢得用户青睐与品牌信赖", "点击此处获取此应用", "基础配置", "请在您的商店中按照以下必填设置进行配置。", "观看视频  ", "启用客户账户 ", "按如下方式操作并点击 ", "Save（保存）", "设置运费", " 请按照此说明配置您的运费： ", "Shopify 官方文章", "货币设置", "点击 ", "三点图标 → Change currency formatting（更改货币格式）", "更新以下字段 ", "将 HTML with currency（含货币的 HTML）更改为\n        ", "复制代码行", "将 HTML without currency（不含货币的 HTML）更改为\n        ", "复制代码行", "Navigation（导航）", "观看视频", "本部分将帮助您了解如何在商店中添加系列和商品。", "以下链接将帮助您清晰了解如何设置新商店", "\n    在创建商店导航之前，请先了解如何创建系列。", "如何创建系列？", "如何创建商品？", "如何创建新菜单", "如何创建下拉菜单", "如何创建新菜单", " 您可以在菜单中创建系列、商品、页面或博客的链接列表", "步骤", "点击 Create menu（创建菜单）→ 添加“Name（名称）”，然后点击“add menu item（添加菜单项）”", " 添加 Label（标签）、Link（链接），然后点击 Add（添加）", "以此类推，添加所有菜单项并点击 Save（保存）。", "单个链接 - 无下拉菜单/大型下拉菜单", "预览", "设置 Link Name（链接名称），选择 Menu Link（菜单链接）并点击 Save（保存）。对所有需要显示的菜单项重复此步骤。", "下拉菜单", "预览下拉菜单", "第 1 步： ", " 创建下拉菜单。下方附有截图。 ", "点击此处", " 了解详情。 ", "第 2 步： ", "设置 Link Name（链接名称）、Menu Link（菜单链接）并选择下拉菜单", "Megamenu Simple（基础大型下拉菜单）", "预览 Megamenu Simple（基础大型下拉菜单）", "最多可显示 6 列菜单", "最多可显示右侧列或底部图片 4 张", "第 1 步： ", " 按下图所示添加带有子菜单项的菜单项（下方截图仅供参考）", "第 2 步： ", "添加 Link Name（链接名称）、Menu Link（菜单链接），选择菜单、选择列数，设置横幅图片（可选）。", "Megamenu Products（商品大型下拉菜单）", "Megamenu Products（商品大型下拉菜单）预览", "最多可显示 5 列菜单", "最多可显示 5 列商品（可启用滑块轮播）", "显示横幅", "设置 Links Name（链接名称）、Menu Link（菜单链接）并选择要显示链接的菜单。", "选择商品并设置每行显示的商品数量，启用滑块以轮播展示商品。\n    ", "设置横幅列宽，选择图片、标题、副标题、按钮和链接。", "Megamenu Top Image Columns（顶部图片列大型下拉菜单）", "Megamenu Top Image Columns（顶部图片列大型下拉菜单）预览", "最多可显示 5 列顶部带图片的菜单", "最多可显示 5 个带标题和链接的图片横幅", "第 1 步： ", "添加带有子菜单项的菜单。要使用此大型下拉菜单，请为每一列创建不同的菜单。 ", " 例如：如果您想显示 4 列来展示女装（Women）、男装（Men）、童装（Kids）和配饰（Accessories）系列，请为每一列分别创建 4 个包含子菜单链接的不同菜单。", "查看此文章了解更多详情： ", "如何创建菜单？", "第 2 步： ", "设置 Link Name（链接名称）、Menu Link（菜单链接），并为要显示的每一列设置标题、图片、图片链接并选择菜单", "Megamenu Links with Image（带图片链接的大型下拉菜单）", "预览 Megamenu Links with Image（带图片链接的大型下拉菜单）", "按列显示带标题的图片", "最多可选择 6 列图片", "第 1 步： ", "创建包含菜单项的基础菜单，如下方截图所示", "第 2 步： ", "为每个菜单项上传与菜单项名称相同的图片。例如，对于菜单项 ", "Womens", "，请从以下路径上传 womens.jpg 文件： ", "商店后台 → Content（内容）→ Files（文件）", "第 3 步： ", "设置 Link Name（链接名称）、Menu Link（菜单链接），选择菜单并选择列数", "Advanced Megamenu - Vertical menu（高级大型下拉菜单 - 垂直菜单）", "在左侧最多以 5 列显示菜单项和子菜单项", "在右侧为左侧的每个主菜单项显示对应的系列", "第 1 步： ", "按下图所示添加带有子菜单项的菜单（截图仅供参考） ", "第 2 步： ", "添加标题、链接，选择子菜单，并设置子菜单链接的列数", "启用 ", "Show products?（显示商品？）", " 以在菜单右侧为每个主链接显示商品。 ", "设置要显示的商品、商品数量上限和列宽", "Megamenu Collections（系列大型下拉菜单）", "显示带图片和标题的系列", "最多可按 10 列或多行显示系列 ", "第 1 步： ", "\n  要在商店中显示系列大型下拉菜单，请先在 Shopify 商店后台创建一个菜单 ", "添加菜单项，为您创建的每个菜单项选择系列链接（截图仅供参考）。 ", "第 2 步： ", "添加标题、链接，选择菜单。", "显示系列图片并管理外观样式。", "设置系列标题的字体大小并选择系列的显示列数", "点击 Save（保存）", "菜单标签（可选）", "根据需要设置 Menu Label 1 至 Menu Label 5（菜单标签 1 至 5）", "为主菜单项设置菜单标签，请前往 ", "页眉区块（Header）", " 并点击菜单项", "为子菜单项设置菜单标签", "页眉（Header）", "页眉配置   ", " 提供四种主要页眉样式供您设计选择： ", "Inline Header（单行页眉）、Big Search Header（大搜索框页眉）、Menu Bottom Header（菜单置底页眉）和 Hamburger Header（汉堡菜单页眉）。", "除主页眉外，您还可以启用 ", "Top Header（顶部栏）", "，显示 ", "促销文本", "，并添加其他实用区块以 ", "推广优惠或突出显示", " 重要信息。", "开始自定义页眉以满足您的业务需求。页眉选项非常灵活。 ", "\n    您可以轻松通过此 ", "页眉区块", " 中的所有可用选项实现任何页眉设计。 ", "设置与选项", "页脚（Footer）", "页脚配置   ", "查看所有页脚样式", " → ", "Avone 提供了非常灵活的页脚选项和子块。 ", "\n    您可以轻松添加或删除任何子块，在几秒钟内更改商店页脚，打造理想的页脚效果。", "设置与选项", "Cart Drawer（抽屉式购物车）", "请根据商店需要进行必要的设置，这些设置将应用于", " 抽屉式购物车，其中部分设置也将应用于购物车页面", "。", "区块 + 子块（Sections + Blocks）", "区块允许用户只需点击几下，即可轻松在商店首页和内页添加或移动内容，从而创建所需的布局。", "\n    您可以在桌面端或移动端视图中实时预览您的更改", "共有 ", "50 多个区块和 17 多个子块 ", " 可供使用。您可以随时根据需要添加、更新、重新排序和删除任何区块。", " ℹ️ ", "每个区块内的所有设置和选项都直观易懂。 ", "\n    不过，如果您有任何疑问或需要协助，请随时提交支持工单。", "商品", "Featured Product（精选商品）", "Products Carousel（商品轮播）", "Products Listing（商品列表）", "Products Tabs（商品选项卡）", "Products with Banner（带横幅的商品）", "Shop the Look（搭配购买）", "Instagram Shop（Instagram 购物）", "Lookbook Shop（造型册购物）", "Shoppable Videos（可购物视频）", "系列列表", "Gradient overlay（渐变叠加）", "Text below（下方文字）", "Text on hover（悬停显示文字）", "Text overlay（文字叠加）", "文本", "Countdown timer（倒计时）", "Offer Bar（优惠栏）", "Offer bar : columns（优惠栏：分栏）", "Rich Text（富文本）", "Scrolling content（滚动内容）", "Testimonial（客户评价）", "Text with Icons（带图标文本）", "图片", "Slideshow（幻灯片）", "Slideshow split（分屏幻灯片）", "Brands list（品牌列表）", "Image Carousel（图片轮播）", "Image comparison（图片对比）", "Image Gallery（图片画廊）", "Instagram", "品牌故事", "Blog post（博客文章）", "FAQs（常见问题）", "Featured Banner（精选横幅）", "Image with text（图文混排）", "Layered Images with Text（多层图文）", "Multicolumn（多列）", "Scrolling images（滚动图片）", "Video（视频）", "Video in Background（背景视频）", "横幅", "Grid Banners（网格横幅）", "Hero Banner（首图横幅）", "Masonry Banners（瀑布流横幅）", "布局", "Custom Content（自定义内容）", "Custom content masonry（自定义瀑布流内容）", "Custom liquid（自定义 Liquid）", "Divider（分隔线）", "联系", "Contact Form（联系表单）", "Map（地图）", "Newsletter signup（电子报订阅）", "Store Locator（门店定位）", "子块", "Icon（图标）", "Heading（标题）", "Text（文本）", "Button（按钮）", "Button group（按钮组）", "Image（图片）", "Image banner（图片横幅）", "Video（视频）", "Social media（社交媒体）", "Countdown（倒计时）", "Collection（系列）", "Product（商品）", "Accordion（折叠面板）", "Email signup（邮箱订阅）", "Popup links（弹窗链接）", "Custom code（自定义代码）", "Group（分组）", "Divider（分隔线）", "Products Rows（商品行）", "设置与设计选项", "Featured Product（精选商品）", "它可以帮助您推广特定商品，而无需展示整个系列。", " 在 Avone v5.0 中，Featured Product（精选商品）区块配备了子块，您可以在区块内移动这些子块以更改区块本身的布局。 ", "\n    有关子块及其详细信息，请查看商品页区块。 ", "\n    您的浏览器不支持 video 标签。 ", "Products : carousel（商品：轮播）", "展示畅销商品或新品上市商品", "Products : listing（商品：列表） ", "在有限空间内展示更多数量的商品", "Products : tabs（商品：选项卡） ", "顾客无需离开页面，即可在不同选项卡之间切换查看来自不同系列的商品。 ", "通过将系列分组到选项卡下，缩短页面长度", "Products with Banner（带横幅的商品） ", "当您希望在商品旁突出显示特别促销活动时，可使用此区块", "Shop the Look（搭配购买）", "使用 Shop the Look（搭配购买）区块，通过现成的搭配组合激发顾客的购买灵感。 ", "当您的商品搭配在一起展示效果更佳时，此区块最为适用。", "Instagram Shop（Instagram 购物）", "在您的商店中展示 Instagram 图片，呈现真实生活中的商品穿搭效果，激发顾客复刻同款造型的灵感。 ", "此区块有助于鼓励购物者探索并购买他们在您的社交帖子中看到的精选商品。", "Lookbook shop（造型集选购）", "使用此区块展示精选造型或搭配好的商品组合。", " 它非常适合用于季节性系列、活动发布，或者当您希望通过生活方式图片激发顾客灵感并鼓励他们购买整套造型时使用。", "点击此处查看更多网格样式", "Shoppable videos（可购物视频）", "此区块展示商品的实际使用效果，并允许顾客直接从视频中购买精选商品。非常适合用于演示、教程和商品亮点展示。", " Gradient overlay（渐变叠加）", " Collections : Text below（系列：文字位于下方）", " Collections : Text on hover（系列：悬停显示文字）", "Collections : Text overlay（系列：文字叠加）", "Countdown（倒计时）", "Countdown Timer（倒计时器）区块通过在商店中显示限时优惠", "或即将到来的活动倒计时，帮助营造紧迫感并提高转化率。", "Offer bar (Text Carousels)（优惠栏 - 文字轮播）", "显示商店促销文本、系列信息或商店信息", "Offer bar : columns（优惠栏：多列） ", "显示商店促销文本、系列信息或商店信息", "Rich text（富文本）", "此区块用于突出显示重要信息、促销内容、品牌故事或公告。", " 核心亮点 ", "添加图片、标题、文本、按钮等内容...", "管理各项的字体大小、颜色和行高", "Scrolling content（滚动内容）", "在水平滚动布局中持续移动显示包含图片或图标的内容。", "此区块以引人入胜的滚动格式突出显示品牌特色、服务、优惠或促销信息。", "Testimonials（客户评价）", "展示客户评价与反馈，以建立信任感和社交认证。", "Text with icons（图文图标）", "Text with Icons（图文图标）区块主要用于展示商店优势、突出商品特性、显示服务保障，从而快速建立客户信任", "Slideshow（幻灯片）", "Slideshow（幻灯片）区块允许您展示包含图片、文字和按钮的多张横幅幻灯片。 ", "它主要用作首页顶部的首图横幅区块，用于突出展示促销活动、新品上架或重要公告", "Slideshow split（分栏幻灯片）", "此区块以时尚的分栏布局展示两张图片和一栏内容。", "Brands list（品牌列表）", "Image carousel（图片轮播）", "在滑动布局中展示多张图片。用于展示 Instagram 风格的动态或生活方式图片。", "Image comparison（图片对比）", "Image Comparison（图片对比）区块允许您展示两张图片，并通过可拖动的滑块直观地对比它们", "此区块非常适合用于演示商品效果、前后变化或差异对比。", "Image gallery（图片画廊）", "此区块有助于以极具视觉吸引力的方式展示系列、生活方式摄影、促销活动或造型集。", "Image masonry（瀑布流图片）", "Image masonry（瀑布流图片）区块以动态瀑布流（Pinterest 风格）布局展示图片，图片高度各异但按列完美对齐。", "此区块常用于展示 Instagram 动态", "Blog posts（博客文章）", "FAQs（常见问题）", "Featured banner（精选横幅）", "Image with text（图文并排）", "Layered images with text（层叠图文）", "展示多张重叠图片以及一个包含标题、文本、按钮及更多子块的内容区域。 ", "\n        这将营造出一种现代、时尚且富有视觉吸引力的布局。", "Multicolumn（多列内容）", "Scrolling image（滚动图片）", "通过动态效果讲述品牌故事。此区块展示与文本内容并排垂直滚动的图片。", "Video popup（弹窗视频）", "Video in background（背景视频）", "Grid Banners（网格横幅）", "作为瀑布流横幅的替代方案。Grid Banners（网格横幅）区块按预定义的网格布局展示多个横幅。 ", "每个横幅包含图片、标题、文本和链接。 ", "共有七种不同样式可用于展示网格横幅。 ", "点击此处查看所有网格样式。", "Hero Banner（首图横幅）", "该 ", "Hero Section（首图横幅区块）", " 提供多种布局样式和内容位置，以匹配您的品牌设计。", "您可以轻松自定义：内容位置（居左、居中、居右）、文本对齐方式、背景图片或颜色、按钮样式、位置等", "这种灵活性使您能够打造吸睛的第一印象，并有效突出显示重要的促销活动、系列或公告。", "借助支持的主题子块", "，您可以在首图横幅中添加各种 ", "类型的子块", " — 不仅限于文本。这使您能够创建更具动态感和吸引力的布局。", "⚠️", "视差效果在移动端视图中不起作用。", "Masonry banners (Collection banners)（瀑布流横幅 - 系列横幅） ", "Masonry Banner（瀑布流横幅）区块以时尚、错落的网格布局展示多个横幅。它有助于在您的首页上打造现代且吸睛的设计 ", "\n    每个横幅可包含：图片、标题、副标题、按钮，以及指向系列、商品或自定义 URL 的链接 ", "点击此处查看更多样式", "Custom content（自定义内容）", "Custom Content（自定义内容）区块允许您通过在一个区块中添加不同类型的子块来创建灵活的布局。 ", "\n    此区块旨在让您无需编写自定义代码即可最大限度地控制内容编排。 ", "Custom content : masonry（自定义内容：瀑布流）", "Contact form（联系表单）", "Map（地图）", "Newsletter（邮件订阅）", "Store locator（门店定位）", " Store Locator（门店定位）区块允许您展示实体门店位置以及详细地址和交互式地图。", "Themes Settings（主题设置）", "此处列出了所有全局主题设置", "Layout（布局）", " 核心亮点 ", " 设置商店布局宽度和背景", "设置全宽区块的左右外边距", "选择区块标题样式并设置字体的设计选项", "General（常规）", "Typography and colors（排版与颜色）", " 核心亮点 ", "选择字体库：Google 或 Shopify", "设置正文、标题和页面标题的排版样式", "设置表单字段的颜色", "设置箭头的可见性和颜色 ", "设置全店通用的其他颜色", "设置弹窗的背景遮罩颜色、模糊不透明度和圆角半径", "Buttons（按钮）", "\n  设置全店通用按钮的排版和颜色。", "\n  共有三种实心按钮、两种边框按钮和一种链接样式 ", "Navigation（导航）", "\n  自定义商店主菜单（顶部导航）和移动端菜单的排版、颜色与样式，以契合您的品牌形象并提升用户体验。", "Store search（商店搜索）", "\n  自定义显示在页眉区块中的商店搜索抽屉或搜索框的设计。 ", "\n  您可以添加抽屉标题，并设置排版、颜色和边框。", "\n  此外，您还可以通过显示以下内容来增强搜索体验：\n  ", " 热门搜索关键词", " 以便快速访问", "推荐商品", " 基于热门程度", "精选系列 ", "以引导顾客浏览", "Products grid（商品网格）", "这是全局商品网格设置。这些设置将被单个区块的网格设置覆盖", "Product swatches（商品色板）", "\n  添加多属性选项名称，以在商品页面和商品网格上显示颜色色板。\n  \n  您还可以为以下两者配置色板样式：\n  ", "颜色色板", "非颜色色板（例如尺码、材质等）", "Size chart（尺码表）", "\n  添加多属性选项名称（例如 Size、Dimension、Taille、Velikost、Talla、Taglia），以在商品页面上显示尺码表", "Currency & Language（货币与语言）", "启用货币转换：", "勾选以在商店中显示货币 ", "格式：", "共有 2 个选项： ", "Without Currency（不含货币代码）", "，例如：$10 和 ", "With Currency（含货币代码）", "，$10 CAD", "支持的货币： ", "添加货币代码，以空格分隔。", "默认货币： ", "输入您要为商店设置的默认货币", "Animations（动画）", "\n  此设置允许您在顾客向下滚动页面时，为区块和子块启用平滑的入场动画。 ", "Age verification popup（年龄验证弹窗）", "\n  启用此选项可在访客访问您的商店时显示年龄确认弹窗。 ", "\n  建议销售酒类、烟草或 CBD 产品等有年龄限制商品的商店使用。 ", "\n  您可以设置最低年龄并自定义弹窗内容。 ", "Social Media（社交媒体）", "社交分享选项：", "勾选以在商店中显示社交分享 ", "社交账号：", "输入您希望在商店中显示的社交账号 URL，否则留空 ", "Checkout（结账）", "您可以对结账页面（Checkout Page）的横幅、徽标、主内容区域、订单摘要、排版和颜色进行设置。", "系列页面（Collection Page）", "设置系列页面   ", "\n  以下是您可以在系列页面上启用的额外区块，将其与主要的", "系列页面", "搭配使用，使页面更加现代且易于使用。 ", "\n  可用区块包括：", "Collection Banner（系列横幅）", " – 在系列页面顶部显示促销横幅、文本或特色图片。", "Breadcrumbs（面包屑导航）", " – 帮助用户轻松导航并了解其当前所在页面位置。", "Sub Collections（子系列） ", "– 展示相关系列或子系列，以帮助用户更好地发现产品。", "Collection page（主系列页面）", "Collection banner（系列横幅）", "\n  根据您的设计偏好，有多种方式可以显示系列页面横幅。 ", "\n  在 Collection Banner（系列横幅）中，您可以显示", "系列名称、描述文本、倒计时器以及面包屑导航。 ", " 您可以选择显示：", "紧凑样式（Compact Style）", " – 仅带有背景色的极简横幅。这能保持布局简洁明了，同时将注意力集中在产品上。", "图片横幅样式（Image Banner Style）", " – 显示带有图片的横幅，以营造更强的视觉冲击力并吸引更多用户注意。", "\n  这两种样式都有助于提升系列页面的设计效果。您可以选择最符合您品牌审美和营销目标的选项。", "\n  在区块中调整横幅高度、背景颜色、标题位置和对齐方式。\n  ", "紧凑样式（Compact Style）", "图片横幅样式（Image Banner Style）", "\n  点击 Select（选择）即可为所有系列显示相同的图片。 ", "\n  或者选择 Select Dynamic Source（选择动态源），为每个系列自动显示不同的图片。 ", "\n  您可以使用默认的系列图片，或创建一个", "自定义系列元字段（metafield）", "，为每个系列分配独特的图片，然后选择该元字段作为动态源。 ", "Breadcrumb（面包屑导航）", "\n  面包屑导航是一种辅助导航元素，可清晰地向用户展示他们在网站层级中的当前位置以及到达该页面的路径。\n  您可以选择在系列页面上显示面包屑导航的方式。", "\n  您可以直接从区块中显示面包屑导航，也可以在此处禁用它，改为通过 Collection Banner（系列横幅）子块来显示。", "\n  选择最符合您页眉布局和整体设计偏好的选项。", "Breadcrumb（面包屑导航）", "\n  面包屑导航是一种辅助导航元素，可清晰地向用户展示他们在网站层级中的当前位置以及到达该页面的路径。\n  您可以选择在系列页面上显示面包屑导航的方式。", "\n  您可以直接从区块中显示面包屑导航，也可以在此处禁用它，改为通过 Collection Banner（系列横幅）子块来显示。", "\n  选择最符合您页眉布局和整体设计偏好的选项。", "Collection page（系列页面）", "\n  您可以在系列页面上显示系列名称、图片和简短描述。如果您选择改为显示 Collection Banner（系列横幅），则可以禁用此选项。", "\n  启用 Products Toolbar（产品工具栏）并管理产品布局设置，例如：每行产品数量、分页样式。", "\n  从此区块启用 Filter Sidebar（筛选侧边栏），让客户能够轻松筛选产品。\n  \n  有关产品筛选器的详细信息，请参阅下一节。 ", "Sidebar（侧边栏）", "\n  侧边栏专为系列页面设计，旨在帮助您增强产品浏览体验并提升用户体验。 ", "\n  您可以使用系列侧边栏来显示：\n  ", " 热门产品", "产品筛选器", "分类", "促销横幅", "图片横幅", "自定义静态文本子块 ", "\n  这使您能够在系列产品旁边添加实用的内容和筛选选项。 ", "要管理侧边栏布局和位置，请前往 Collection page（系列页面）区块并向下滚动至“Sidebar & Filters（侧边栏与筛选器）”。", " 在那里，您可以轻松控制侧边栏在系列页面上的显示方式。 ", "Avone 共有 9 个可添加到侧边栏的子块，如下所示。您可以通过拖放来排列子块的位置，并点击每个子块以管理子块内容 ", "Dynamic Filters（动态筛选）", "Online Store 2.0 主题支持 Dynamic filters（动态筛选）。启用系列筛选后，筛选选项会显示在", "系列页面和搜索结果页面", "上。", "\n    客户可以根据供货情况、产品类型、产品品牌/供应商以及多属性选项（颜色、尺寸、高度等）筛选产品，以找到最感兴趣的产品。", "使用动态筛选时，您无需经历繁琐且耗时的筛选器设置过程。 ", "要在您的商店中", "启用产品筛选器", "，请按照以下步骤操作", "在您的 Shopify 后台中，安装 ", "Search & Discovery", " 应用", " 点击 ", "Search & Discovery", " 应用 → 点击 ", "Filters（筛选器）", "点击 ", "Add filter（添加筛选器）", " 按钮。 ", "点击 ", "Select source（选择来源） ", "（您可以选择颜色、尺寸、品牌等），然后点击保存。", "要添加更多筛选器，请再次点击 Add filter（添加筛选器）并重复相同步骤。 ", "👉 逐个添加每个筛选器，直到创建完所有需要的筛选器。", "您可以通过 4 种样式来显示产品筛选器：显示在 ", "左侧边栏（Left Sidebar）", "、", "右侧边栏（Right Sidebar）", "、", "水平栏（Horizontal）", "、", " 左侧抽屉（Left Drawer）", "点击 ", " Collection Pages（系列页面） ", " 区块 → 点击 ", "\"Add block（添加子块）\"", " → 添加 ", "Dynamic filters（动态筛选）", "点击 ", "Dynamic filters（动态筛选）", " 子块，您将在右侧边栏看到产品", "筛选选项", "。\n  ", "按产品标签筛选（Filters by Product Tags）", "观看视频", "产品筛选是使用 Shopify 标签构建的。 ", "标签区分大小写", "。因此，如果您在侧边栏中输入了小写字母的标签，也请为产品分配相同的小写标签。 ", "\n    在您的商店中，您可以在系列页面左侧边栏的顶部看到产品筛选（", "作为产品筛选器", "） ", "使用基于标签的筛选器，您可以为产品设置", "无限数量的筛选器", "。", "步骤 1：", "添加所有要用于产品筛选的自定义颜色，例如 Sage、Olive Green、Camel 等。", "步骤 2：", "从侧边栏点击 Collection page（系列页面）", "按照以下步骤设置", "颜色 ", "筛选器", "点击 ", "\"Add block（添加子块）\"", " → 添加 \"Filter By Colors\" ", "添加筛选器区块标题和筛选标签。从下拉菜单中选择色板尺寸（Swatch Size）和色板样式（Swatch Style）。", "在 Tags（标签）部分，开始添加您在侧边栏文本子块中输入的相同标签。（您只需分配与产品相关的标签。每个产品的标签各不相同。）", "按照以下步骤添加其他类型的", "尺寸、价格、品牌、材质等 ", "筛选器", "点击 ", "\"Add block（添加子块）\"", " → 添加 \"Filter By\" ", "添加筛选器标题和筛选标签", "在 Tags（标签）部分，开始添加您在侧边栏文本子块中输入的相同标签。（您只需分配与产品相关的标签。每个产品的标签各不相同。）", "产品页面（Product Page）", " 完全由您自主创建和自定义理想的产品页面布局。", " 在 Avone 6.0 版本中，产品页面现已支持", "子块嵌套子块，让您在设计上拥有更大的灵活性和控制权。", "\n    您可以轻松向产品页面添加不同的子块，并使用拖放功能按需重新排列它们。 ", "\n    以下列出了您可以在产品页面上交互和自定义的主要区块：\n  ", "Product page（产品页面）", " – 媒体图库样式、吸顶购物车、产品导航和布局设置。", "Quick order list（快速订购列表）", "：允许客户快速添加多个数量", "Upsell bundle products（追加销售捆绑产品）", "：推广互补或捆绑商品", "Description tabs（描述选项卡） ", "：将产品详情整理到选项卡中（例如，描述、评价、尺码指南）", "Related Products（相关产品）", "：显示来自同一系列或分类的产品", "Recommended Products（推荐产品）", "：显示个性化产品建议", "Recently Viewed（最近浏览）", "：帮助客户重新查看之前浏览过的商品", "步骤 1：", "点击", " Add block（添加子块）", " 以添加新子块。 ", "\n    要编辑现有子块，只需点击您想要修改的子块即可。", "\n    您还可以通过拖放子块来按需重新排列它们。", "所有子块均易于使用，凡是需要额外指导的地方，相应子块内都会直接提供共享指南链接，方便快速访问。", "👉重要链接", " 显示颜色色板", " 显示多属性图片库", " 显示尺码表", " 显示倒计时", "产品预订", "产品色板", "产品色板", "观看视频   ", "我们建议您阅读并熟悉 ", "Shopify Variants（Shopify 多属性）", "。该文档编写得非常清晰，\n    易于理解。 ", "有多种样式可用于显示产品色板", "颜色色板", "图片色板（颜色图片）", "标签色板（仅显示颜色名称） ", "带颜色的标签（显示颜色和名称） ", "下拉菜单样式", "第 1 步： ", " 现在向下滚动到 ", "Variants（多属性）", " 框并点击 ", " + Add options（+ 添加选项）", "第 2 步（可选）： ", "当您选择 ", "Color Swatch（颜色色板）", " 样式来显示产品色板，且产品有 2 种颜色需要作为产品色板显示时，请从以下位置添加颜色图片： ", "Custom Color Sections（自定义颜色区块）", "。", "颜色名称与多属性名称必须一致", "产品预订", " 产品预订功能允许您在商店中的产品缺货时仍可继续销售商品。", "第 1 步：", " 在您的 Shopify 后台中，点击 ", "Products（产品）", " 并选择您要设置为预订的产品 ", "选择“", "Continue selling when out of stock（缺货时继续销售）", "”并点击保存", "第 2 步：", "找到 ", "Payment capture（收款方式）", " 点击 ", "Manage（管理）", " 按钮 → 选择“", "Manually capture payment for orders.（手动收取订单款项。）", "”并点击保存。", "产品选项卡", " 描述： ", " 为每个产品显示不同的数据", " 评价： ", " 显示产品评价", " 尺码表： ", " 为所有产品显示全局尺码表、为每个产品显示不同的尺码表，", "\n              或按产品类型或供应商显示。 ", "如何为产品添加尺码表？", "规格选项卡： ", " 显示 ", "特定于产品的", " 技术详细信息，例如：材质、尺寸、重量、保修、护理说明。 ", " 附加选项卡： ", " 为每个产品显示相同或不同的数据。", "\n            要为每个产品显示不同的数据： ", " 创建一个元字段， ", " 在每个产品中添加内容， ", " 从内容选项卡使用动态源（Dynamic Source）进行连接。", "Related Products（相关产品）", "点击左侧边栏中的 ", "Related products（相关产品）", " 区块", "Recommended Products（推荐产品）", "点击左侧边栏中的 ", "Recommended Products（推荐产品） ", " 区块", "Recently Viewed Products（最近浏览的产品）", "点击左侧边栏中的 ", "Recently Viewed Products（最近浏览的产品）", " 区块", "页面设置", "了解如何创建页面？", "我们使用区块创建了以下预设模板。模板始终来自已发布的主题。", "\n    在使用 Avone 主题并创建页面时，您需要暂时发布 Avone 主题才能选择 Avone 主题模板。 ", "必须发布主题才能选择主题模板", "contact, contact2", "about, about2", "faq, faq2, faq3", "wishlist", "lookbook", "brands", "store-locators", "store-locations", "联系页面", "观看视频", "从 Contact page（联系页面）区块添加联系页面详细信息", "点击 ", "Contact Page（联系页面）", " 区块，并在边栏中自定义外观。", "要添加/编辑联系表单字段，请遵循以下指南：", "向 Liquid 联系表单添加字段", "关于页面", "观看视频", "第 1 步： ", " 设置页面标题并选择主题模板 ", "about", " 并保存", "第 2 步： ", "从 Page（页面）区块设置页面横幅，或添加/编辑/移除/隐藏子块或区块", "常见问题页面", "观看视频", "第 1 步： ", " 设置页面标题并选择主题模板 ", "faq", " 并保存", "第 2 步： ", "从 Page（页面）区块设置页面横幅，并添加/编辑/移除/隐藏子块或区块", "愿望清单页面", "观看视频", "第 1 步： ", " 设置页面标题并选择主题模板 ", "wishlist", " 并保存", "第 2 步： ", " 请确保", " “Enable WishList（启用愿望清单）”", " 选项已启用，并 ", "Select WishList page（选择愿望清单页面）。", "造型集页面", "观看视频", "Lookbook Photo Gallery（造型集图片库）是一个强大的营销工具，也是以不同风格展示产品的全新方式。您可以在图片上添加可购买标签或链接产品，让顾客直接从图库中选购。这为您的顾客创建了美观的购物热点，方便他们查看更多精选产品详情并直接将其添加到购物车", "第 1 步： ", " 设置页面标题并选择主题模板 ", "lookbook", " 并保存", "第 2 步： ", "从以下位置添加造型集图片：", "从 Page（页面）区块设置页面横幅，并添加/编辑/移除/隐藏子块或区块", "博客页面", "观看视频", "第 1 步：", "如何创建博客并撰写文章？", "第 2 步：", "在 Blog Pages（博客页面）区块中，添加侧边栏子块、设置页面横幅、设置页面布局并管理页面元素设计 ", "主题弹窗", "Overlay Group（叠加层组）区块中的所有设置和选项都非常直观，易于理解。", "\n  您可以从 Overlay Group（叠加层组）区块管理以下功能：\n  ", "Exit Popup（退出弹窗）", " – 当顾客即将离开您的网站时显示弹窗。", "Newsletter Popup（新闻通讯弹窗）", " – 显示订阅表单以收集顾客电子邮件。", "Product Notification Popup（产品通知弹窗）", "– 显示最近购买或浏览的产品通知以建立信任。", "Quick view Popup（快速查看弹窗）", " – 启用固定工具栏，以在移动设备上提供更好的导航体验。", "Mobile Toolbar（移动端工具栏）", " – 启用固定工具栏，以在移动设备上提供更好的导航体验。", "此区块可帮助您控制整个商店中的促销和交互式弹窗。", "Exit Popup（退出弹窗）", "当访客即将离开您的商店时，会显示退出弹窗。", "🎯 退出弹窗的用途", " 提供 ", "折扣优惠券", " （例如 9 折优惠） ", " 鼓励 ", "订阅新闻通讯", " 提醒顾客购物车中的商品 ", " 推广特别促销或优惠 ", "Newsletter Popup（新闻通讯弹窗）", " 新闻通讯弹窗用于收集顾客电子邮件地址并扩大您的订阅者列表。 ", "\n    它通过提供折扣、特别优惠或独家更新等激励措施，帮助将商店访客转化为潜在客户。 ", "通过获取电子邮件，您可以发送促销活动、产品更新和公告，以提高顾客参与度并促进销售。", "新闻通讯弹窗预览", "Product Notification（产品通知）", "商店中会出现一个小弹窗，用于向访客通知产品动态，例如近期购买、库存不足、新品上架， ", "\n    或补货商品。它有助于营造紧迫感、建立信任并鼓励更快做出购买决策。", "Quickview Popup（快速查看弹窗）", "当用户点击产品网格上的“Quick View（快速查看）”按钮时，会显示快速查看弹窗。", "\n    该弹窗不会将用户带到完整的产品页面，而是立即显示关键产品信息，从而提供更快捷的购物体验。", "Mobile Toolbar（移动端工具栏）", "移动端工具栏是当顾客使用手机浏览时，显示在 Shopify 商店底部的固定导航菜单。 ", "\n    它通过将首页、商店、搜索、购物车、账户等重要链接始终保持在触手可及的位置，使导航更加便捷。", "翻译", "在主题列表中，点击您正在使用的主题旁边的三点按钮。点击 ", "Edit theme default content.（编辑主题默认内容。）", "这是一种快速更改常用文本的方式，您也可以使用其他语言", "致谢", "jQuery Library", "Google Maps", "Slick Carousel", "Masonry", "图片", "Pixabay", "freepik", "123RF", "注意：", " 所有图片仅用于演示目的。它们不属于主题的一部分，也不包含在最终购买的文件中。", "主题支持", "\n  我们已尽最大努力使主题文档尽可能清晰。但是，如果您对我们的主题有任何问题，或对主题或文档有任何建议， ", "\n  请随时前往以下地址提交工单： ", "www.adornthemes.com/support", "。我们很乐意为您提供帮助！ ", "\n  我们还建议您阅读我们的 ", "item support（项目支持）", " 页面并访问我们的 ", "theme knowledgebase（主题知识库）"], "en": ["Avone 6.0 Shopify Theme Documentation", "View Demos", "Videos", "Buy Now", " 👉", " Click here to view documentation for Version 5.x and earlier versions.", "Thank you for your purchase!", "\n  In this documentation, we have primarily covered the sections and settings that require step-by-step guidance. ", "\n  Basic and self-explanatory settings are simply listed, as they can be easily understood directly from their respective sections. ", "\n  If your question is not covered in this help file, need clarification, or encounter any theme-related issues,", "\n  please feel free to create a ", " support ticket", " - our support team will be happy to assist you. ", "\n  We truly appreciate your support! Below, you will find detailed instructions for installing and using our theme.", "\n  Cheers! 😊 ", "Why you should choose Avone theme? ", "Theme Preview", " Avone premium Shopify theme stands out for several compelling reasons. First and foremost, its sleek and modern design is highly customizable, allowing you to create a unique brand identity that resonates with your target audience. ", "User-Friendly Interface:", " Key advantage of the Avone premium Shopify theme is its user-friendly interface. Users of varying technical skill levels will find it easy to navigate and implement desired changes without extensive coding knowledge. This accessibility allows you to focus more on building your brand rather than getting bogged down in technical details.", "Free Theme installation :", "You may request ", "complimentary theme installation", ". After making a purchase, please create a ", "support ticket", ", provide your theme purchase code, and request the theme installation. ", "Mobile-Optimized: ", " In today’s mobile-first world, Avone ensures that your store looks stunning on all devices, from desktops to smartphones, which can lead to increased customer engagement and sales.", "High Performance and Speed:", " Avone is optimized for performance, ensuring fast loading times which are critical for retaining visitors and improving overall user satisfaction.", "Regular Updates and Support:", "The developers behind the Avone theme consistently release updates that not only fix bugs but also introduce new features and enhancements based on user feedback. ", "You gain access to reliable customer support as well as extensive documentation that can assist you in resolving any issues quickly.", "Community Feedback:", "Many users praise the flexibility and design of the Avone theme in forums and reviews, providing assurance of its quality through testimonials.", "In summary, the Avone premium Shopify theme is an excellent choice due to its combination of aesthetic appeal, performance benefits, ease of use, compatibility with essential tools, robust support options, and scalability potential—all critical factors in establishing a successful online retail presence. ", "Don't have a store yet? ", "No Worry! Click below to create a free store and pay just $1 for the first three months.", "Installation", "Installation is easy and quick. We recommended you to read ", "Shopify Manual", " to have clear idea about all the aspects of theme customization.", "INFO!", " If you don't want to spend your time installing the theme and store set up, feel free to contact us for our paid store setup service. ", "You can send an email directly to ", "info@adornthemes.com", ". We will reach out to you very soon. ", "Don't have store yet?", " You can send an email on ", "info@adornthemes.com", ". ", "\n          We will create Development store for you with unlimited trial time. You can Transfer ", "ownership", " when store is ready to launch. ", "Install Theme", "Install Default Demo – Home 1", "Step 1. ", " Download theme package from Themeforest. ", "https://themeforest.net/downloads", " [ Please make sure you have already logged in to ThemeForest. - https://themeforest.net/ ]", "Step 2. ", " Extract/Unzip all files from downloaded package. Find", " “avone-install-vx.x.x.zip”", " file. This is theme default demo zip file. Please install this file on your shopify store. ", "Step 3. ", " Logging into your Shopify store and Navigate to Themes → Click “Add theme” → Upload zip file. ", "Click here", "Step 4. ", " Click on ", "Publish", " button to publish new theme", "Install premade Home skins", "Step 1. ", " Follow above step 1 to step 3", "Step 2. ", " Now go to the ", "\"Demo Preset  - 6.0\"", " folder that you downloaded from themeforest.net.", "Simply copy all the data from the mention files inside the preset folder. Then, paste this data into the same files of your theme on your store. ", "index.json", "\n    settings_data.json", "\n    header-group.json ", "\n    footer-group.json", "Follow the steps below to complete the process.", "Step 3. ", "Inside the Preset folder, you will find folders for all available skins. Open the skin folder you would like to install.", "Click here", "to view all available home skins/demos.", "Within the selected skin folder, you will see four files as mention above ", "Step 4. ", " Navigate to the Avone theme that you recently uploaded. ", "Click dot icon and then click on Edit Code.", "Step 5. ", " Find ", "Templates", " folder and open ", "index.json", " file.", "Step 6. ", " Select and remove all data from this file. Now paste copied preset data. ( index.json file data you copied in Step 3) And ", "Click Save", ". ", "Step 7. ", " Find ", "Config", " folder and open ", "settings_data.json", " file.", "Step 8. ", " Select and remove all data from this file. Now paste copied preset data. ( settings_data.json file data you copied in Step 3) And ", "Click Save", ". ", "Step 9 : ", "Follow the same steps for the ", "header-group.json and footer-group.json", " files. ", "\n    Go to your store files, find these two files, replace their existing data with the preset folder data (see Step 3) and save.", "Step 10. ", "By Default your uploaded theme is unpublished. Another theme is active on your store. You can publish new theme when you are done with theme configuration and setup. ", "Step 11. ", " Click on ", "Publish", " button to publish new theme", "Recommended Apps", "Shopify Search & Discovery - Free ", "Customize your store search, filtering, and product recommendations, so you can enhance your products’ relevance and sell more. ", "click here to get this app", "Loox Product Review app - Get an extended 30-day free trial ", "Product reviews with photos build  more trust. ", "To enable Loox Product Review, please install this app: ", "click here to get this app", "Omnisend : Top email & SMS marketing – Get 10% Off ", "Omnisend is a comprehensive, on-site ecommerce marketing solution that encompasses everything from gathering subscribers through ", "\n          popups and signup forms to securing initial sales via email and SMS", "click here to get this app", " Vitals: Reviews, Bundles, AI - Get 40 days Free trial", "All-in-One Marketing App with AI Studio: Reviews, Bundles, Upsells, Page & Video Generator", "click here to get this app", "Appstle Subscriptions App - Free to install. Free trial available. ", "Appstle provides Shopify’s most powerful and customizable subscription features", "click here to get this app and discount", "Parcel Panel Order Tracking - Free plan & trial available.", "Improve customer satisfaction & boost your sales with a branded post-purchase tracking experience.", "click here to get this app", "PageFly Landing Page Builder - Free to install", "Craft stunning web pages without code. More advanced customization to convert your visitors. ", "\n            PageFly caters to everyone, from first-time store owners to fast-growing merchants and expert agencies. ", "click here to get this app", "UpPromote Affiliate & Referral  - 14-day free trial", "Complete, easy referral & affiliate program app, trusted by top brands & experts for a revenue boost. ", "\n            Discover UpPromote's powerful influencer marketing & referral program, winning the hearts & brands' trust through real testimonials", "click here to get this app", "Basic Configuration", "Please follow below required settings on your store.", "Watch Video  ", "Enable Customer Accounts ", "Do as below and click ", "Save", "Set up Shipping Rates", " Please configure your shipping rates by following this ", "article by shopify", "Currency Settings", "Click on ", "three dot icon → Change currency formatting", "Update these fields ", "HTML with currency to\n        ", "Copy Line", "HTML without currency to\n        ", "Copy Line", "Navigation", "Watch Video", "This section will help you how to have some collections and products added in your store.", "Here are some links that will help you to have clear idea about how to setup your new store", "\n    Before you create store navigation, take a look at how to create collections.", "How to create a collection?", "How to create a product?", "How to create a new menu", "How to create a dropdown menu", "How to create new menu", " You can create a link list of collections, products, pages or blogs in menu", "Steps", "Click Create menu→ Add \"Name\", then click \"add menu item\"", " Add Label, Link and click Add", "Likewise, add all menu items and click Save.", "Single Link - No dropdown/megamenu", "Preview", "Set Link Name, Select Menu Link and click Save. Repeat this steps for all menu items you want to display.", "Dropdown Menu", "Preview dropdown menu", "Step 1 : ", " Create dropdown menu. Screenshot attached below. ", "Click here", " to know in detail. ", "Step 2 : ", "Set Link Name, Menu Link and Select Dropdown Menu", "Megamenu Simple", "Preview Megamenu Simple", "Display Menu Columns Up to 6", "Display Right Column OR Bottom Images Up to 4", "Step 1 : ", " Add Menu items with Sub Menu Items As display below ( below screenshot is only for reference )", "Step 2 : ", "Add Link Name, Menu Link, Select Menu, Select Columns, Set Banner Images(Optional).", "Megamenu Products", "Preview of Megamenu Products", "Display Menu Columns Up to 5", "Display Products Up to 5 Columns ( Enable slider)", "Display Banner", "Set Links Name, Menu Link and Select menu to display links.", "Select Products and set products pew row, enable slider to slide products.\n    ", "Set Banner column with, select image, title, subtitle, buttons and link.", "Megamenu Top Image Columns", "Preview of Megamenu Top Image Columns", "Display up to 5 columns with image on top", "Display up to 5 images banner with title and links", "Step 1: ", "Add menu with sub menu items. To use this megamenu, please create different menus for each columns. ", " I.e. If you want to display 4 columns to Display Women, Men, Kids, and Accessories collection then create 4 different menus with sub menu links for each column.", "Follow this article to read more in details : ", "How to create Menu?", "Step 2 : ", "Set Link Name, Menu Link and for each column you want to display, Set title, image, image link and select menu", "Megamenu Links with Image", "Preview Megamenu Links with Image", "Display Images with Title in Columns", "Select Image Column Up to 6", "Step 1 : ", "Create simple Menu with menu items. as shown in below screenshot", "Step 2 : ", "Upload images for each menu item with same name as menu item. i.e. For menu item ", "Womens", ", upload womens.jpg file from ", "your store admin → content → Files", "Step 3 : ", "Set Link Name, Menu Link, Select Menu and Select Columns", "Advanced Megamenu - Vertical menu", "Display menu items and sub menu items on left side up to 5 columns", "Display collection on right side for each main menu item on left", "Step 1 : ", "Add menu with sub menu items as shown in below screenshot ( screenshot is for reference ) ", "Step 2 : ", "Add title, link, select submenu, set columns for sub menu links", "Enable ", "Show products?", " to display products on right side of menu for each main links. ", "Set products to show, products limit and column width", "Megamenu Collections", "Display collections with image and title", "Display collections up to 10 columns Or with multiple row ", "Step 1 : ", "\n  To display megamenu collections on your store, first create a menu from your shopify store admin ", "Add Menu items. Select collection link for each menu item you create. ( screenshot is only for reference ). ", "Step 2 : ", "Add title, link, select menu.", "Show collection image and manage look.", "Set font size for collection title and select columns for collections", "click save", "Menu Labels (Optional)", "Set Manu Label 1 to Menu Label 5 as required", "Set menu labels with main menu items, Go to ", "header section", " and click menu item", "Set menu labels with sub menu items", "Header", "Header Configuration   ", " There are four main header styles available for your design: ", "Inline Header, Big Search Header, Menu Bottom Header, and Hamburger Header.", "Along with the main header, you can also enable a ", "Top Header", ", display ", "promotional text", ", and add other useful sections to ", "promote offers or highlight", " important information.", "Start customising headers to suit your business needs. Header options are flexible. ", "\n    You can easily achieve any header design from this ", "header sections", " with all options available in the header. ", "Settings and Options", "Footer", "Footer Configuration   ", "View all footer styles", " → ", "Avone comes with very flexible footer options with blocks. ", "\n    You can easily add or remove any blocks and change the store footer within a few seconds to achieve a desirable footer.", "Settings and Options", "Cart Drawer", "Please make the necessary settings as required for your store, which will be applied to the", " cart drawer and a few of them for the cart page", ".", "Sections + Blocks", "Sections allows user to easily add or move content on store homepage as well on inner pages with just a few clicks to create desired layouts.", "\n    You can preview your changes in real-time in either desktop or mobile view", "There are ", "50+ Sections and 17+ Blocks ", " availables to use. You can add, update, reorder and delete any sections any time as per your requirements.", " ℹ️ ", "All the settings and options are self-explanatory within each section. ", "\n    However, if you have any questions or need assistance, please feel free to create a support ticket.", "Products", "Featured product", "Products carousel", "Products listing", "Products tabs", "Products with banner", "Shop the look", "Instagram shop", "Lookbook shop", "Shoppable videos", "Collections list", "Gradient overlay", "Text below", "Text on hover", "Text overlay", "Text", "Countdown timer", "Offer bar", "Offer bar : columns", "Rich text", "Scrolling content", "Testimonial", "Text with icons", "Image", "Slideshow", "Slideshow split", "Brands list", "Image carousel", "Image comparison", "Image gallery", "Instagram", "Storytelling", "Blog post", "Faqs", "Featured banner", "Image with text", "Layered images with text", "Multicolumn", "Scrolling images", "Video", "Video in background", "Banners", "Grid Banners", "Hero Banner", "Masonry Banners", "Layout", "Custom content", "Custom content masonry", "Custom liquid", "Divider", "Contact", "Contact form", "Map", "Newsletter signup", "Store locator", "Blocks", "Icon", "Heading", "Text", "Button", "Button group", "Image", "Image banner", "Video", "Social media", "Countdown", "Collection", "Product", "Accordion", "Email signup", "Popup links", "Custom code", "Group", "Divider", "Products Rows", "Settings and Design Options", "Featured Product", "It helps you promote a particular product without showing a full collection.", " With Avone v5.0, Featured product section is available with blocks that can be moved within a section to alter the layout of the section itself. ", "\n    For blocks and its detail, Please check product page section. ", "\n    Your browser does not support the video tag. ", "Products : carousel", "Showcase best-selling or new arrival products", "Products : listing ", "Display a larger number of products in limited space", "Products : tabs ", "Customers can switch between tabs to view products from different collections without leaving the page. ", "Reduce page length by grouping collections under tabs", "Products with banner ", "Use this section when you want to highlight a special promotion alongside products", "Shop the look", "Use Shop the Look section to inspire customers with ready-made combinations. ", "This section works best when your products look better when styled together.", "Instagram shop", "Display Instagram images on your store to showcase real-life product styling and inspire customers to recreate the same look. ", "This section helps encourage shoppers to explore and purchase the featured products they see in your social posts.", "Lookbook shop", "Use this section to showcase curated looks or styled product combinations.", " It is ideal for seasonal collections, campaign launches, or when you want to inspire customers with lifestyle images and encourage them to shop the complete look.", "Click here to view more grid style", "Shoppable videos", "This section display products in action and allow customers to shop featured items directly from the video. Ideal for demos, tutorials and product highlights.", " Gradient overlay", " Collections : Text below", " Collections : Text on hover", "Collections : Text overlay", "Countdown", "Countdown Timer section helps create urgency and boost conversions by showing a limited-time offer ", "or upcoming event countdown on your store.", "Offer bar (Text Carousels)", "Display store promotion text, collection information or store information", "Offer bar : columns ", "Display store promotion text, collection information or store information", "Rich text", "Section highlight important information, promotional content, brand story, or announcements.", " Key Highlights ", "Add Image, title, text, buttons and more...", "Manage font size, colors and line height for each", "Scrolling content", "Display continuously moving content with images or icons in a horizontal scrolling layout.", "Section highlight brand features, services, offers or promotional messages in an engaging scrolling format.", "Testimonials", "Display customer reviews and feedback to build trust and social proof.", "Text with icons", "Text with Icons section mainly used to Showcase store benefits, Highlight product features, Display service guarantees, Build customer trust quickly", "Slideshow", "Slideshow section allows you to display multiple banner slides with images, text, and buttons. ", "It is mainly used as a hero section to highlight promotions, new arrivals, or important announcements on top of the home page", "Slideshow split", "Section display two images with one content column in a stylish split layout.", "Brands list", "Image carousel", "Display multiple images in a sliding layout. Used to showcase an Instagram-style feed or lifestyle images.", "Image comparison", "Image Comparison section allows you to display two images with a draggable slider to visually compare them", "This section is useful for demonstrating product results, transformations, or differences.", "Image gallery", "This section helps showcase collections, lifestyle photography, promotions, or lookbooks in a visually attractive way.", "Image masonry", "Image masonry section displays images in a dynamic masonry (Pinterest-style) layout where images appear in different heights but align perfectly in columns.", "This section is commonly used to showcase an Instagram feed", "Blog posts", "FAQs", "Featured banner", "Image with text", "Layered images with text", "Displays multiple overlapping images with a content area that includes heading, text, and button and more blocks. ", "\n        This creates a modern, stylish, and visually engaging layout.", "Multicolumn", "Scrolling image", "Tell a brand story with motion effect. Section displays an images that scrolls vertically alongside text content.", "Video popup", "Video in background", "Grid Banners", "Alternative to masonry banner. Grid Banners section displays multiple banners arranged in a predefined grid layout. ", "Each banner include an image, heading, text, and link. ", "There are seven different style available to show grid banners. ", "Click here to view all grid style.", "Hero Banner", "The ", "Hero Section", " is available with multiple layout styles and content positions to match your brand design.", "You can easily customize : Content position (left, center, right), Text alignment, Background image or color, Button style, placement and more", "This flexibility allows you to create an eye-catching first impression and highlight important promotions, collections, or announcements effectively.", "With supported theme blocks", ", you can add various ", "types of blocks", " inside the hero banner — not only text. This allows you to create more dynamic and engaging layouts.", "⚠️", "Parallax effect will not work mobile view.", "Masonry banners (Collection banners) ", "The Masonry Banner section displays multiple banners in a stylish, uneven grid layout. It helps create a modern and eye-catching design on your homepage ", "\n    Each banner can include: Image,  Heading,  Subheading,  Button,  Link to collection, product, or custom URL ", "Click here to view more styles", "Custom content", "Custom Content section allows you to create flexible layouts by adding different types of content blocks in one section. ", "\n    This section is designed to give you maximum control over content arrangement without custom coding. ", "Custom content : masonry", "Contact form", "Map", "Newsletter", "Store locator", " Store Locator section allows you to display your physical store locations along with address details and an interactive map.", "Themes Settings", "All global theme settings listed here", "Layout", " Key Highlights ", " Set store layout width and background", "Set margin left and right for fullwidth sections", "Select section headings styles and set design options for fonts", "General", "Typography and colors", " Key Highlights ", "Select font library: Google OR Shopify", "Set typography for body text, headings, page title", "Set colors for form fields", "Set arrows visibility and colors ", "Set some other colors to be used throughout store", "Set body overlay color, blur opacity and corner radius for popup", "Buttons", "\n  Set typography and colors for buttons to be use across the store.", "\n  There are three solid buttons, two border buttons and one link style ", "Navigation", "\n  Customize the typography, colors, and styling of your store’s Main Menu (Top Navigation) and Mobile Menu to match your brand identity and improve user experience.", "Store search", "\n  Customize the design of your store’s Search Drawer or Search Box to be display in the header section. ", "\n  You can add drawer titles and set typography, colors and borders.", "\n  Additionally, you can enhance the search experience by displaying:\n  ", " Popular search keywords", " for quick access", "Recommended products", " based on popularity", "Featured collections ", "to guide customer browsing", "Products grid", "This is global product grids's settings. These settings will be overwrite by individual section's grid settings", "Product swatches", "\n  Add the variant option name to display color swatches on the product page and product grid.\n  \n  You can also configure the swatch style for both:\n  ", "Color swatches", "Non-color swatches (such as size, material, etc.)", "Size chart", "\n  Add the variant option name ( i.e. Size, Dimension, Taille, Velikost, Talla, Taglia) to display size chart on the product page", "Currency & Language", "Enable currency conversion :", "Select to show the currencies on store ", "Format :", "There are 2 options: ", "Without Currency", ", Ex: $10 and ", "With Currency", ", $10 CAD", "Supported currencies: ", "Add the currencies, seperated by the space.", "Default currency: ", "Enter the currency you want to set the default for your store", "Animations", "\n  This setting allows you to enable smooth entrance animations for sections and blocks as customers scroll down the page. ", "Age verification popup", "\n  Enable this option to display an age confirmation popup when visitors access your store. ", "\n  Recommended for stores selling age-restricted products such as alcohol, tobacco, or CBD products. ", "\n  You can set the minimum age and customize the popup content. ", "Social Media", "Social sharing options :", "Select to show social sharing on store ", "Social accounts :", "Enter url  social accounts which you want to show on store else leave blank ", "Checkout", "You can do settings for Banner , Logo , Main Content Area , Order Summary , Typography and Colors of Checkout Page", "Collection Page", "Setup Collection Page   ", "\n  Below are additional sections that you can enable on the Collection Page to make it more modern and user-friendly, along with the main ", "collection page", ". ", "\n  The available sections include:", "Collection Banner", " – Display a promotional banner, text or featured image at the top of the collection page.", "Breadcrumbs", " – Help users easily navigate and understand their current page location.", "Sub Collections ", "– Showcase related or child collections for better product discovery.", "Collection page (Main)", "Collection banner", "\n  There are multiple ways to display the Collection Page Banner based on your design preferences. ", "\n  Within the Collection Banner, you can display the ", "collection name, description text, countdown timer, and breadcrumb. ", " You can choose to show:", "Compact Style", " – A minimal banner with only a background color. This keeps the layout clean and simple while maintaining focus on products.", "Image Banner Style", " – Display a banner with an image to create a stronger visual impact and grab more user attention.", "\n  Both styles help enhance the collection page design. You can select the option that best matches your brand aesthetics and marketing goals.", "\n  Adjust banner height, background color, caption position and alignment from section.\n  ", "Compact Style", "Image Banner Style", "\n  Click on Select to display the same image for all collections. ", "\n  Or choose Select Dynamic Source to automatically show a different image for each collection. ", "\n  You can use the default Collection Image, or create a ", " custom collection metafield", ", assign unique images to each collection, and then select that metafield as the dynamic source. ", "Breadcrumb", "\n  A breadcrumb is a secondary navigation element that clearly shows users their current location within the website hierarchy and the path they took to get there.\n  You can choose how to display breadcrumb on the collection page.", "\n  You may show the breadcrumb directly from the Sections, or disable it there and display it through the Collection Banner block instead.", "\n  Select the option that best matches your header layout and overall design preference.", "Breadcrumb", "\n  A breadcrumb is a secondary navigation element that clearly shows users their current location within the website hierarchy and the path they took to get there.\n  You can choose how to display breadcrumb on the collection page.", "\n  You may show the breadcrumb directly from the Sections, or disable it there and display it through the Collection Banner block instead.", "\n  Select the option that best matches your header layout and overall design preference.", "Collection page", "\n  You can display the collection name, image, and short description on the collection page. This option can be disabled if you choose to display a Collection Banner instead.", "\n  Enable the Products Toolbar and manage product layout settings such as: Number of products per row, Pagination style.", "\n  Enable the Filter Sidebar from this section to allow customers to filter products easily.\n  \n  For detailed information about product filters, please refer to the next section. ", "Sidebar", "\n  The sidebar is specifically designed for the Collection page to help you enhance product browsing and improve user experience. ", "\n  You can use the collection sidebar to display:\n  ", " Popular products", "Product filters", "Categories", "Promotional banners", "Image banners", "Custom static text blocks ", "\n  This allows you to add useful content and filtering options alongside your collection products. ", "To manage the sidebar layout and position, go to Collection page section and scroll down to “Sidebar & Filters.”", " From there, you can easily control how the sidebar appears on your collection pages. ", "Avone has total 9 blocks to add in sidebar as attached below. You can arrange the position of blocks through drag and drops and click on each block to manage block content ", "Dynamic Filters", "Dynamic filters are supported with online store 2.0 theme. When Collection filtering is enabled, the filter options appear on ", "collection page and search result page", ".", "\n    Customers can filter their products by availability, product types, product vendors and Variant options(colors,size,height..)to find the products that interest them the most.", "In dynamic filters, you do not need to go through that lengthy and time-consuming process of filter setup. ", "To ", "Enable products filter", " on your store, follow below steps", "From your Shopify admin, install ", "Search & Discovery", " app", " click on ", "Search & Discovery", " app → click on ", "Filters", "Click the ", "Add filter", " button. ", "Click ", "Select source ", "( you can select color, size, brand.etc..) and then click on save.", "To add more filters, click Add filter again and repeat the same steps. ", "👉 Add each filter one by one until all required filters are created.", "There are 4 style you can display products filter. Display in ", "Left Sidebar", ", ", "Right Sidebar", ", ", "Horizontal", ", ", " Left Drawer", "Click on ", " Collection Pages ", " section → Click ", "\"Add block\"", " → Add ", "Dynamic filters", "Click on ", "Dynamic filters", " block and you will see products ", "filter options on right sidebar", ".\n  ", "Filters by Product Tags", "Watch Video", "Product Filtering  is built using tags of shopify. ", "Tags are case sensitive", ". So if you have enter tags in small letter in sidebar assign same tags in small to product also. ", "\n    In your store you can see Product filtering on top of left sidebar of collection page (", "As Product Filters", ") ", "There are ", "unlimited filters", " available for your products using tag based filters.", "Step 1 :", "Add all custom colors to be used for product filters. i.e. Sage, Olive Green, Camel etc...", "Step 2 :", "Click Collection page from sidebar", "Follow below steps for ", "Color ", "filters", "Click ", "\"Add block\"", " → Add \"Filter By Colors\" ", "Add Filter by section title and Filter tags. Select Swatch Size and Swatch Style from dropdown.", "In Tags sections, Start adding same tags that you enter in sidebar text block. (You need to assing Only product relavant tags. Tags are different for each products.)", "Follow below steps to add other filter type i.e.", " for size, price, brands, material etc... ", "filters", "Click ", "\"Add block\"", " → Add \"Filter By\" ", "Add Filter By Title and Filter tags", "In Tags sections, Start adding same tag that you enter in sidebar text block. (You need to assing Only product relavant tags. Tags are different for each products.)", "Product Page", " Create and customize your desired product page layout entirely on your own.", " With the Avone 6.0 version, product pages now support ", "blocks inside blocks, giving you greater flexibility and control over your design.", "\n    You can easily add different blocks to the product page and use the drag-and-drop feature to rearrange them as needed. ", "\n    The main sections you can interact with and customize on the Product page are listed below:\n  ", "Product page", " – Media gallery style, sticky cart, product navigation and layout settings.", "Quick order list", " : Allow customers to quickly add multiple quantities", "Upsell bundle products", " : Promote complementary or bundled items", "Description tabs ", ": Organize product details into tabs (e.g., Description, Reviews, Size Guide)", "Related Products", " : Show products from the same collection or category", "Recommended Products", " : Display personalized product suggestions", "Recently Viewed", " : Help customers revisit previously viewed items", "Step 1: ", "Click on", " Add block", " to add a new block. ", "\n    To edit an existing block, simply click on the block you want to modify.", "\n    You can also drag and drop blocks to rearrange them as needed.", "All blocks are easy to use, and wherever additional guidance is required, a shared guide link is provided directly within the respective block for quick and easy access.", "👉Important Links", " Show color swatches", " Show variant image gallery", " Show size chart", " Show countdown", "Product Preorder", "Product Swatches", "Product Swatches", "Watch Video   ", "We advise reading and familiarizing yourself with the ", "Shopify Variants", ". It is an extremely well written and\n    easy to understand. ", "There are many styles to display product swatches", "Color Swatches", "Image Swatches (color image)", "Label swatch (show color name only) ", "Label with color (show color and name) ", "Dropdown Style", "Step 1 : ", " Now scroll down to ", "Variants", " box and click on ", " + Add options", "Step 2 (Optional) : ", "When you select ", "Color Swatch", " style to display product swatches and products have 2 color to display as product swatch then add color images from ", "Custom Color Sections", ".", "Color name and Variant name must be same", "Product Preorder", " Product Pre-Order allows you to sale your items even if products are out of stock on your store.", "Step 1 :", " From your Shopify admin, click ", "Products", " and select product you want to manage for pre order ", "Select \"", "Continue selling when out of stock", "\" and click save", "Step 2 :", "Find ", "Payment capture", " Click on ", "Manage", " button → Select \"", "Manually capture payment for orders.", "\" and click save.", "Product Tabs", " Description : ", " Display different data for each products", " Review : ", " Display product reviews", " Size chart: ", " Display global for all products, different for each products,", "\n              display by product type or vendor. ", "how to add size chart for products?", "Specifications tab : ", " Display ", "product-specific", " technical details such as: Material  Dimensions  Weight  Warranty  Care instructions. ", " Additional tab : ", " Display same or different data for each products.", "\n            To display different data for each product: ", " Create a metafield, ", " Add content in each product, ", " Connect using Dynamic Source from the Content tab.", "Related Products", "Click on ", "Related products", " section from left sidebar", "Recommended Products", "Click on ", "Recommended Products ", " section from left sidebar", "Recently Viewed Products", "Click on ", "Recently Viewed Products", " section from left sidebar", "Page Setup", "Learn how to create a pages?", "We have created the premade template below using sections. Templates always show from the publish theme.", "\n    While you are working with Avone theme and creating pages, you need to publish Avone theme for a moment to select Avone theme templates. ", "Theme must be published to select theme templates", "contact, contact2", "about, about2", "faq, faq2, faq3", "wishlist", "lookbook", "brands", "store-locators", "store-locations", "Contact Page", "Watch Video", "Add contact page detail from Contact page Section", "Click ", "Contact Page", " section and customize look from sidebar.", "To add/edit contact field, please follow below guide:", "Adding fields to the Liquid Contact Form", "About Page", "Watch Video", "Step 1: ", " Set page Title and choose Theme template ", "about", " and save", "Step 2: ", "Set Page banner from Page section OR Add/edit/remove/hide blocks or sections", "FAQs Page", "Watch Video", "Step 1: ", " Set page Title and choose Theme template ", "faq", " and save", "Step 2: ", "Set Page banner from Page section and Add/edit/remove/hide blocks or sections", "Wishlist Page", "Watch Video", "Step 1: ", " Set page Title and choose Theme template ", "wishlist", " and save", "Step 2: ", " Make you sure", " \"Enable WishList\"", " option is enabled and ", "Select WishList page.", "Lookbook Page", "Watch Video", "Lookbook Photo Gallery is an awesome marketing tool and new way to showcase your products in a different style. You can add shoppable tag or link the products on images so that customers can shop directly from the Gallery. This creates a beautiful shopping hotspot for your customers to find out more details about featured products and add them directly to their cart", "Step 1: ", " Set page Title and choose Theme template ", "lookbook", " and save", "Step 2: ", "Add lookbook pictures from :", "Set Page banner from Page section and Add/edit/remove/hide blocks or sections", "Blog Page", "Watch Video", "Step 1 :", "How to create a blog and write an article ?", "Step 2 :", "From Blog Pages section, Add sidebar bloks, set page banner, set page layout and manage page elements desing ", "Theme Modals", "All the settings and options in the Overlay Group sections are self-explanatory and easy to understand.", "\n  You can manage the following features from the Overlay Group section:\n  ", "Exit Popup", " – Display a popup when customers are about to leave your website.", "Newsletter Popup", " – Show a subscription form to collect customer emails.", "Product Notification Popup", "– Display notifications for recently purchased or viewed products to build trust.", "Quick view Popup", " – Enable a sticky toolbar for better navigation on mobile devices.", "Mobile Toolbar", " – Enable a sticky toolbar for better navigation on mobile devices.", "This section helps you control promotional and interactive popups across your store.", "Exit Popup", "Exit popup appears when a visitor is about to leave your store.", "🎯 Purpose of an Exit Popup", " Offer a ", "discount coupon", " (e.g., 10% off) ", " Encourage ", "newsletter signups", " Remind customers about items in their cart ", " Promote a special sale or offer ", "Newsletter Popup", " The Newsletter Popup is used to collect customer email addresses and grow your subscriber list. ", "\n    It helps convert store visitors into potential customers by offering incentives such as discounts, special offers, or exclusive updates. ", "By capturing emails, you can send promotional campaigns, product updates, and announcements to increase customer engagement and boost sales.", "Newsletter Popup Preview", "Product Notification", "A small popup appear on the store that notifies visitors about product updates, such as recent purchases, low stock, new arrivals, ", "\n    or back-in-stock items. It helps create urgency, build trust, and encourage faster purchase decisions..", "Quickview Popup", "Quickview popup appears when a user clicks a “Quick View” button on a products grid.", "\n    Instead of taking the user to the full product page, the popup displays essential product information immediately, allowing for a faster shopping experience.", "Mobile Toolbar", "A mobile toolbar is fixed navigation menu that appears on the bottom of a Shopify store when customers browse on a phone. ", "\n    It makes navigation easier by keeping important links like Home, Shop, Search, Cart, Account — always within reach.", "Translations", "From the list of themes, click on the button with three dots for the theme you are working on. Click on ", "Edit theme default content.", "Here's a quick way to change some of the more commonly text or you can use other language", "Credits", "jQuery Library", "Google Maps", "Slick Carousel", "Masonry", "Images", "Pixabay", "freepik", "123RF", "Note:", " All images are just used for Demo Purpose Only. They are not part of the theme and NOT included in the final purchase files.", "Theme Support", "\n  We did our best to make theme documentation as clear as possible. However, if you have any issues with our theme or any suggestions on theme or documentation, ", "\n  please feel free to submit a ticket at ", "www.adornthemes.com/support", ". We are happy to help you! ", "\n  We also recommend you to read our ", "item support", " page and visit our ", "theme knowledgebase"]}}</script>
+<script>
+(function () {
+  var dataEl = document.getElementById('i18n-data');
+  if (!dataEl) return;
+  var i18n = JSON.parse(dataEl.textContent);
+  var mainEl = document.getElementById('documenter_content');
+  var sidebarLinks = Array.from(document.querySelectorAll('#documenter_nav a'));
+  var supportBtn = document.querySelector('a.support-ticket');
+  var toggleBtn = document.getElementById('lang-toggle-btn');
+  var SKIP = { CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+
+  function collectTextNodes(root) {
+    var nodes = [];
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = node.parentNode;
+        while (p && p !== root) {
+          if (SKIP[p.nodeName]) return NodeFilter.FILTER_REJECT;
+          p = p.parentNode;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var cur;
+    while ((cur = walker.nextNode())) nodes.push(cur);
+    return nodes;
+  }
+
+  var contentNodes = collectTextNodes(mainEl);
+  var currentLang = 'zh';
+
+  function applyLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') lang = 'zh';
+    currentLang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = i18n.title[lang];
+
+    if (supportBtn) supportBtn.textContent = i18n.support[lang];
+
+    var sbTexts = i18n.sidebar[lang];
+    for (var i = 0; i < sidebarLinks.length && i < sbTexts.length; i++) {
+      sidebarLinks[i].textContent = sbTexts[i];
+    }
+
+    var cTexts = i18n.content[lang];
+    if (contentNodes.length === cTexts.length) {
+      for (var j = 0; j < contentNodes.length; j++) {
+        contentNodes[j].nodeValue = cTexts[j];
+      }
+    }
+
+    if (toggleBtn) {
+      var opts = toggleBtn.querySelectorAll('.lang-opt');
+      opts.forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+      });
+    }
+    try { localStorage.setItem('avone_doc_lang', lang); } catch (e) {}
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      applyLang(currentLang === 'zh' ? 'en' : 'zh');
+    });
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem('avone_doc_lang'); } catch (e) {}
+  applyLang(saved === 'en' ? 'en' : 'zh');
+})();
+</script>
+<script src="https://www.adornthemes.com/documentation/avone/js/bootstrap.min.js" defer=""></script>
+<script src="https://www.adornthemes.com/documentation/avone/js/custom.js" defer=""></script>
+<script>
+(function () {
+  var body = document.body;
+  var btn = document.querySelector('.mobile-menu-btn');
+  var nav = document.getElementById('documenter_nav');
+  if (!btn || !nav) return;
+  function setOpen(open) {
+    body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close documentation menu' : 'Open documentation menu');
+  }
+  btn.addEventListener('click', function () { setOpen(!body.classList.contains('menu-open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 979) setOpen(false); });
+})();
+</script>
+</body>
+</html>
