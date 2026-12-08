@@ -6,35 +6,48 @@
 <title>Avone Shopify 主题文档与配置指南 (v6.0) | AdornThemes</title>
 <link rel="stylesheet" href="https://www.adornthemes.com/documentation/avone/css/documenter_style.css?v=20261128b" media="all">
 <style>
-#documenter_sidebar {
+.floating-widget {
   position: fixed;
+  z-index: 9999;
+  user-select: none;
+  touch-action: none;
+}
+.floating-widget.is-dragging {
+  cursor: grabbing !important;
+  opacity: 0.92;
 }
 .lang-switcher {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 1002;
+  top: 10px;
+  left: 10px;
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 2px 6px;
-  background: rgba(255, 255, 255, 0.95);
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.96);
   border: 1px solid #d0d5dd;
-  border-radius: 5px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  cursor: grab;
+}
+.lang-switcher .drag-grip {
+  font-size: 11px;
+  color: #98a2b3;
+  margin-right: 2px;
+  letter-spacing: -1px;
+  cursor: grab;
 }
 .lang-switcher .lang-btn {
   background: none;
   border: none;
-  padding: 2px 4px;
+  padding: 2px 5px;
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
   color: #475467;
   cursor: pointer;
   text-decoration: none;
-  border-radius: 3px;
+  border-radius: 4px;
   transition: color 0.15s, background 0.15s;
 }
 .lang-switcher .lang-btn:hover {
@@ -51,26 +64,192 @@
   color: #cbd5e1;
   user-select: none;
 }
-@media (max-width: 979px) {
-  .lang-switcher {
-    top: 10px;
-    left: 10px;
-  }
+
+.doc-search-launcher {
+  top: 10px;
+  left: 196px;
+  width: 32px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #344054;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  cursor: grab;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.doc-search-launcher:hover {
+  color: #0f62fe;
+  background: #f8fafc;
+  border-color: #98a2b3;
+}
+
+.doc-search-panel {
+  position: fixed;
+  top: 48px;
+  left: 10px;
+  z-index: 10000;
+  width: min(420px, calc(100vw - 20px));
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(16, 24, 40, 0.18);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.doc-search-panel[hidden] {
+  display: none !important;
+}
+.doc-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-bottom: 1px solid #eaecf0;
+  background: #f9fafb;
+}
+.doc-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: #101828;
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-radius: 5px;
+  outline: none;
+}
+.doc-search-input:focus {
+  border-color: #0f62fe;
+  box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.15);
+}
+.doc-search-ok {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: #0f62fe;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.doc-search-ok:hover {
+  background: #0353e9;
+}
+.doc-search-close {
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: #667085;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.doc-search-close:hover {
+  color: #101828;
+  background: #eaecf0;
+}
+.doc-search-status {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #667085;
+  border-bottom: 1px solid #f2f4f7;
+}
+.doc-search-status:empty {
+  display: none;
+}
+.doc-search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  max-height: calc(70vh - 90px);
+}
+.doc-search-item {
+  padding: 9px 12px;
+  border-bottom: 1px solid #f2f4f7;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.doc-search-item:hover {
+  background: #f0f5ff;
+}
+.doc-search-item-sec {
+  display: inline-block;
+  margin-bottom: 3px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f62fe;
+  background: #edf5ff;
+  border-radius: 4px;
+}
+.doc-search-item-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1d2939;
+  word-break: break-word;
+}
+.doc-search-item-text mark {
+  background: #fde047;
+  color: #111827;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+@keyframes docSearchFlash {
+  0% { background-color: #fef08a; outline: 2px solid #eab308; }
+  70% { background-color: #fef9c3; outline: 2px solid #facc15; }
+  100% { background-color: transparent; outline: 2px solid transparent; }
+}
+.doc-search-highlight {
+  animation: docSearchFlash 2.2s ease-out;
+  border-radius: 4px;
 }
 </style>
 <script src="https://www.adornthemes.com/documentation/avone/js/jquery.min.js"></script>
 <script src="https://www.adornthemes.com/documentation/avone/js/lazysizes.js" async=""></script>
 </head>
 <body class="has-mobile-menu">
-<div id="documenter_sidebar">
-<div aria-label="Language switch" class="lang-switcher" id="lang-switcher" role="group">
-<button class="lang-btn active" data-lang="zh" title="切换到简体中文" type="button">中文</button>
-<span class="lang-sep">/</span>
-<button class="lang-btn" data-lang="en" title="Switch to English" type="button">English</button>
-<span class="lang-sep">/</span>
-<a class="lang-btn lang-original" href="https://www.adornthemes.com/documentation/avone/" id="lang-original-link" rel="noopener" target="_blank" title="在新标签页打开原站对应位置">Original</a>
+
+<div id="lang-switcher" class="lang-switcher floating-widget" role="group" aria-label="Language switch" title="按住可拖动位置">
+  <span class="drag-grip" aria-hidden="true">⋮⋮</span>
+  <button type="button" class="lang-btn active" data-lang="zh" title="切换到简体中文">中文</button>
+  <span class="lang-sep">/</span>
+  <button type="button" class="lang-btn" data-lang="en" title="Switch to English">English</button>
+  <span class="lang-sep">/</span>
+  <a id="lang-original-link" class="lang-btn lang-original" href="https://www.adornthemes.com/documentation/avone/" target="_blank" rel="noopener" title="在新标签页打开原站对应位置">Original</a>
 </div>
 
+<button type="button" id="doc-search-launcher" class="doc-search-launcher floating-widget" aria-label="搜索文档" title="点击搜索文档（按住可拖动位置）">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="8"></circle>
+    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</button>
+
+<div id="doc-search-panel" class="doc-search-panel" hidden role="dialog" aria-label="文档内搜索">
+  <div class="doc-search-bar">
+    <input type="text" id="doc-search-input" class="doc-search-input" placeholder="输入关键词搜索..." autocomplete="off">
+    <button type="button" id="doc-search-ok" class="doc-search-ok">OK</button>
+    <button type="button" id="doc-search-close" class="doc-search-close" aria-label="关闭搜索">×</button>
+  </div>
+  <div id="doc-search-status" class="doc-search-status"></div>
+  <ul id="doc-search-results" class="doc-search-results"></ul>
+</div>
+
+<div id="documenter_sidebar">
 <div class="logo"><a href="https://www.adornthemes.com/" rel="noopener" target="_blank" title="AdornThemes - Premium Shopify Themes"><img alt="AdornThemes logo" fetchpriority="high" height="55" src="https://www.adornthemes.com/documentation/avone/images/adorn-logo-dark.webp" width="200"/></a></div>
 <button aria-controls="documenter_nav" aria-expanded="false" aria-label="Open documentation menu" class="mobile-menu-btn" type="button"><span></span><span></span><span></span></button>
 <nav class="docs-sidebar" id="documenter_nav" role="navigation">
@@ -1787,8 +1966,17 @@ function copyToClipboard(element) {
   var mainEl = document.getElementById('documenter_content');
   var sidebarLinks = Array.from(document.querySelectorAll('#documenter_nav a'));
   var supportBtn = document.querySelector('a.support-ticket');
+  var langSwitcher = document.getElementById('lang-switcher');
   var langBtns = Array.from(document.querySelectorAll('#lang-switcher .lang-btn[data-lang]'));
   var originalLink = document.getElementById('lang-original-link');
+  var searchLauncher = document.getElementById('doc-search-launcher');
+  var searchPanel = document.getElementById('doc-search-panel');
+  var searchInput = document.getElementById('doc-search-input');
+  var searchOk = document.getElementById('doc-search-ok');
+  var searchClose = document.getElementById('doc-search-close');
+  var searchStatus = document.getElementById('doc-search-status');
+  var searchResults = document.getElementById('doc-search-results');
+
   var SKIP = { CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
 
   function collectTextNodes(root) {
@@ -1835,8 +2023,118 @@ function copyToClipboard(element) {
     langBtns.forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
     });
+    if (searchInput) {
+      searchInput.placeholder = lang === 'zh' ? '输入关键词搜索...' : 'Search documentation...';
+    }
     try { localStorage.setItem('avone_doc_lang', lang); } catch (e) {}
   }
+
+  /* --- Draggable helper --- */
+  function makeDraggable(el, storageKey, defaultPosFn, onMoveFn) {
+    if (!el) return;
+    var suppressClick = false;
+
+    function clampPos(left, top) {
+      var maxLeft = Math.max(0, window.innerWidth - el.offsetWidth - 4);
+      var maxTop = Math.max(0, window.innerHeight - el.offsetHeight - 4);
+      return {
+        left: Math.min(Math.max(4, left), maxLeft),
+        top: Math.min(Math.max(4, top), maxTop)
+      };
+    }
+
+    function applyPos(left, top) {
+      var pos = clampPos(left, top);
+      el.style.left = pos.left + 'px';
+      el.style.top = pos.top + 'px';
+      el.style.right = 'auto';
+      el.style.bottom = 'auto';
+    }
+
+    var savedPos = null;
+    try {
+      var raw = localStorage.getItem(storageKey);
+      if (raw) savedPos = JSON.parse(raw);
+    } catch (e) {}
+    if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
+      applyPos(savedPos.left, savedPos.top);
+    } else if (defaultPosFn) {
+      var def = defaultPosFn();
+      applyPos(def.left, def.top);
+    }
+
+    var startX = 0, startY = 0, origLeft = 0, origTop = 0, dragging = false, moved = false;
+
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      var rect = el.getBoundingClientRect();
+      startX = e.clientX;
+      startY = e.clientY;
+      origLeft = rect.left;
+      origTop = rect.top;
+      dragging = true;
+      moved = false;
+      suppressClick = false;
+    });
+
+    window.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (!moved && Math.hypot(dx, dy) > 4) {
+        moved = true;
+        suppressClick = true;
+        el.classList.add('is-dragging');
+      }
+      if (moved) {
+        applyPos(origLeft + dx, origTop + dy);
+        if (onMoveFn) onMoveFn();
+      }
+    });
+
+    window.addEventListener('pointerup', function () {
+      if (!dragging) return;
+      dragging = false;
+      el.classList.remove('is-dragging');
+      if (moved) {
+        var rect = el.getBoundingClientRect();
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({ left: Math.round(rect.left), top: Math.round(rect.top) }));
+        } catch (e) {}
+        setTimeout(function () { suppressClick = false; }, 50);
+      }
+    });
+
+    el.addEventListener('click', function (e) {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+
+    window.addEventListener('resize', function () {
+      var rect = el.getBoundingClientRect();
+      applyPos(rect.left, rect.top);
+      if (onMoveFn) onMoveFn();
+    });
+  }
+
+  makeDraggable(langSwitcher, 'avone_lang_pos', function () {
+    return { left: 10, top: 10 };
+  });
+
+  makeDraggable(searchLauncher, 'avone_search_pos', function () {
+    if (langSwitcher) {
+      var r = langSwitcher.getBoundingClientRect();
+      return { left: Math.round(r.right + 8), top: Math.round(r.top) };
+    }
+    return { left: 196, top: 10 };
+  }, function () {
+    if (searchPanel && !searchPanel.hidden) {
+      positionSearchPanel();
+    }
+  });
 
   langBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -1875,6 +2173,135 @@ function copyToClipboard(element) {
     originalLink.addEventListener('click', updateOriginalHref);
     window.addEventListener('scroll', updateOriginalHref, { passive: true });
     updateOriginalHref();
+  }
+
+  /* --- Search Panel Logic --- */
+  function positionSearchPanel() {
+    if (!searchLauncher || !searchPanel) return;
+    var r = searchLauncher.getBoundingClientRect();
+    var panelW = Math.min(420, window.innerWidth - 20);
+    var left = Math.min(Math.max(10, r.left), Math.max(10, window.innerWidth - panelW - 10));
+    var top = r.bottom + 8;
+    if (top + 240 > window.innerHeight && r.top > 260) {
+      top = Math.max(10, r.top - 260);
+    }
+    searchPanel.style.left = Math.round(left) + 'px';
+    searchPanel.style.top = Math.round(top) + 'px';
+  }
+
+  function openSearchPanel() {
+    if (!searchPanel) return;
+    positionSearchPanel();
+    searchPanel.hidden = false;
+    if (searchInput) {
+      searchInput.focus();
+      searchInput.select();
+    }
+  }
+
+  function closeSearchPanel() {
+    if (searchPanel) searchPanel.hidden = true;
+  }
+
+  if (searchLauncher) {
+    searchLauncher.addEventListener('click', function () {
+      if (searchPanel && !searchPanel.hidden) {
+        closeSearchPanel();
+      } else {
+        openSearchPanel();
+      }
+    });
+  }
+  if (searchClose) {
+    searchClose.addEventListener('click', closeSearchPanel);
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function buildSnippet(text, query) {
+    var clean = text.replace(/\s+/g, ' ').trim();
+    var lower = clean.toLowerCase();
+    var qLower = query.toLowerCase();
+    var idx = lower.indexOf(qLower);
+    if (idx === -1) return escapeHtml(clean.slice(0, 140));
+    var start = Math.max(0, idx - 40);
+    var end = Math.min(clean.length, idx + query.length + 80);
+    var prefix = start > 0 ? '...' : '';
+    var suffix = end < clean.length ? '...' : '';
+    var before = escapeHtml(clean.slice(start, idx));
+    var match = escapeHtml(clean.slice(idx, idx + query.length));
+    var after = escapeHtml(clean.slice(idx + query.length, end));
+    return prefix + before + '<mark>' + match + '</mark>' + after + suffix;
+  }
+
+  function getSectionTitle(el) {
+    var sec = el.closest('section');
+    if (!sec) return '';
+    var h = sec.querySelector('h2, h3, h1');
+    return h ? h.textContent.replace(/\s+/g, ' ').trim() : (sec.id || '');
+  }
+
+  function runSearch() {
+    if (!mainEl || !searchInput || !searchResults || !searchStatus) return;
+    var query = searchInput.value.trim();
+    searchResults.innerHTML = '';
+    if (!query) {
+      searchStatus.textContent = currentLang === 'zh' ? '请输入搜索关键词' : 'Please enter a search keyword';
+      return;
+    }
+    var qLower = query.toLowerCase();
+    var blocks = Array.from(mainEl.querySelectorAll('h1, h2, h3, h4, p, li, code, pre, td, th'));
+    var matched = [];
+    for (var i = 0; i < blocks.length; i++) {
+      var el = blocks[i];
+      var txt = (el.textContent || '').trim();
+      if (!txt || txt.toLowerCase().indexOf(qLower) === -1) continue;
+      // Avoid duplicate parent/child matches (e.g. p containing code)
+      var hasMatchingChild = false;
+      for (var j = i + 1; j < blocks.length; j++) {
+        if (el.contains(blocks[j]) && (blocks[j].textContent || '').toLowerCase().indexOf(qLower) !== -1) {
+          hasMatchingChild = true;
+          break;
+        }
+        if (!el.contains(blocks[j])) break;
+      }
+      if (hasMatchingChild) continue;
+      matched.push(el);
+    }
+
+    if (matched.length === 0) {
+      searchStatus.textContent = currentLang === 'zh' ? '未找到匹配内容' : 'No matching results found';
+      return;
+    }
+
+    searchStatus.textContent = currentLang === 'zh'
+      ? ('共找到 ' + matched.length + ' 条匹配结果（点击即可跳转）')
+      : ('Found ' + matched.length + ' results (click to jump)');
+
+    matched.forEach(function (targetEl) {
+      var li = document.createElement('li');
+      li.className = 'doc-search-item';
+      var secTitle = getSectionTitle(targetEl);
+      var secHtml = secTitle ? ('<div class="doc-search-item-sec">' + escapeHtml(secTitle) + '</div>') : '';
+      li.innerHTML = secHtml + '<div class="doc-search-item-text">' + buildSnippet(targetEl.textContent, query) + '</div>';
+      li.addEventListener('click', function () {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetEl.classList.remove('doc-search-highlight');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('doc-search-highlight');
+      });
+      searchResults.appendChild(li);
+    });
+  }
+
+  if (searchOk) searchOk.addEventListener('click', runSearch);
+  if (searchInput) {
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') runSearch();
+      if (e.key === 'Escape') closeSearchPanel();
+    });
   }
 
   var saved = null;
